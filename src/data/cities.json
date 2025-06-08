@@ -1,0 +1,338 @@
+[
+  {
+    "id": 1,
+    "name": "New York",
+    "lat": 40.7128,
+    "lon": -74.0060,
+    "country": "United States",
+    "tagline": "The city that never sleeps",
+    "imageUrl": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "New York City is a global hub for culture, finance, and entertainment. Famous for Times Square, Central Park, and Broadway shows.",
+    "population": 8419000,
+    "timezone": "EST (UTC-5)",
+    "visited": false,
+    "tags": ["urban", "culture", "entertainment"],
+    "website": "https://www.nycgo.com/",
+    "bestTimeToVisit": "April to June and September to early November",
+    "posts": [
+      {
+        "id": "nyc_post1",
+        "user": {
+          "id": "u123",
+          "name": "Sarah Chen",
+          "avatar": "https://images.unsplash.com/photo-1494790108755-2616b332c913?ixlib=rb-4.0.3&w=100&q=80"
+        },
+        "content": "Just had the most amazing bagel in Brooklyn! The city never disappoints 🥯",
+        "timestamp": "2025-06-07T08:30:00Z",
+        "likes": 12,
+        "comments": [
+          {
+            "user": "u456",
+            "name": "Mike Johnson",
+            "comment": "Which place? I'm heading there next week!",
+            "timestamp": "2025-06-07T09:00:00Z"
+          }
+        ]
+      },
+      {
+        "id": "nyc_post2",
+        "user": {
+          "id": "u789",
+          "name": "Emma Rodriguez",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80"
+        },
+        "content": "Central Park in autumn is pure magic! 🍂 The colors are incredible right now.",
+        "timestamp": "2025-06-06T16:45:00Z",
+        "likes": 24,
+        "comments": []
+      }
+    ],
+    "visitedBy": [
+      {
+        "userId": "u123",
+        "userName": "Sarah Chen",
+        "avatar": "https://images.unsplash.com/photo-1494790108755-2616b332c913?ixlib=rb-4.0.3&w=100&q=80"
+      },
+      {
+        "userId": "u789",
+        "userName": "Emma Rodriguez",
+        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=100&q=80"
+      },
+      {
+        "userId": "u456",
+        "userName": "Mike Johnson",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=100&q=80"
+      }
+    ],
+    "photos": [
+      {
+        "id": "nyc_photo1",
+        "url": "https://images.unsplash.com/photo-1522083165195-3424ed129620?ixlib=rb-4.0.3&w=800&q=80",
+        "uploadedBy": {
+          "userId": "u234",
+          "userName": "Alex Thompson"
+        },
+        "timestamp": "2025-06-05T15:00:00Z"
+      },
+      {
+        "id": "nyc_photo2",
+        "url": "https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?ixlib=rb-4.0.3&w=800&q=80",
+        "uploadedBy": {
+          "userId": "u567",
+          "userName": "Lisa Wang"
+        },
+        "timestamp": "2025-06-04T12:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Paris",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "country": "France",
+    "tagline": "The city of lights and romance",
+    "imageUrl": "https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Paris, the capital of France, is known for its art, gastronomy, and culture. Don't miss the Eiffel Tower, Louvre Museum, and charming cafes.",
+    "population": 2148000,
+    "timezone": "CET (UTC+1)",
+    "visited": false,
+    "tags": ["art", "romance", "historic"],
+    "website": "https://en.parisinfo.com/",
+    "bestTimeToVisit": "April to June and October to early November",
+    "posts": [
+      {
+        "id": "paris_post1",
+        "user": {
+          "id": "u456",
+          "name": "Jean Dubois",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=100&q=80"
+        },
+        "content": "Watched the sunset from the Eiffel Tower today. Paris truly is magical! ✨",
+        "timestamp": "2025-06-07T19:30:00Z",
+        "likes": 18,
+        "comments": [
+          {
+            "user": "u789",
+            "name": "Emma Rodriguez",
+            "comment": "So jealous! Did you go up to the top?",
+            "timestamp": "2025-06-07T20:00:00Z"
+          }
+        ]
+      }
+    ],
+    "visitedBy": [
+      {
+        "userId": "u456",
+        "userName": "Jean Dubois",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=100&q=80"
+      },
+      {
+        "userId": "u890",
+        "userName": "Marie Laurent",
+        "avatar": "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&w=100&q=80"
+      }
+    ],
+    "photos": [
+      {
+        "id": "paris_photo1",
+        "url": "https://images.unsplash.com/photo-1549144511-f099e773c147?ixlib=rb-4.0.3&w=800&q=80",
+        "uploadedBy": {
+          "userId": "u456",
+          "userName": "Jean Dubois"
+        },
+        "timestamp": "2025-06-07T19:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Tokyo",
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "country": "Japan",
+    "tagline": "Where tradition meets innovation",
+    "imageUrl": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Tokyo is a bustling metropolis blending modern technology with ancient temples and gardens.",
+    "population": 13929000,
+    "timezone": "JST (UTC+9)",
+    "visited": false,
+    "tags": ["technology", "culture", "food"],
+    "website": "https://www.gotokyo.org/en/",
+    "bestTimeToVisit": "March to May and October to November",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 4,
+    "name": "London",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "country": "United Kingdom",
+    "tagline": "Historic charm in a modern world",
+    "imageUrl": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "London offers rich history alongside vibrant arts and entertainment scenes.",
+    "population": 8982000,
+    "timezone": "GMT (UTC+0)",
+    "visited": false,
+    "tags": ["historic", "culture", "urban"],
+    "website": "https://visitlondon.com/",
+    "bestTimeToVisit": "May to September",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 5,
+    "name": "Sydney",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "country": "Australia",
+    "tagline": "Harbor city with stunning beaches",
+    "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Sydney is famous for its Opera House, Harbor Bridge, and beautiful beaches.",
+    "population": 5312000,
+    "timezone": "AEST (UTC+10)",
+    "visited": false,
+    "tags": ["beaches", "urban", "nature"],
+    "website": "https://www.sydney.com/",
+    "bestTimeToVisit": "September to November and March to May",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 6,
+    "name": "Rome",
+    "lat": 41.9028,
+    "lon": 12.4964,
+    "country": "Italy",
+    "tagline": "The eternal city of ancient wonders",
+    "imageUrl": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Rome boasts iconic architecture, art, and history dating back thousands of years.",
+    "population": 2873000,
+    "timezone": "CET (UTC+1)",
+    "visited": false,
+    "tags": ["historic", "architecture", "culture"],
+    "website": "https://www.turismoroma.it/en",
+    "bestTimeToVisit": "April to June and late September to October",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 7,
+    "name": "Barcelona",
+    "lat": 41.3851,
+    "lon": 2.1734,
+    "country": "Spain",
+    "tagline": "Artistic soul with Mediterranean charm",
+    "imageUrl": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Barcelona is famous for Gaudí's architecture, vibrant street life, and Mediterranean beaches.",
+    "population": 5585000,
+    "timezone": "CET (UTC+1)",
+    "visited": false,
+    "tags": ["art", "beaches", "culture"],
+    "website": "https://www.barcelonaturisme.com/wv3/en/",
+    "bestTimeToVisit": "May to June and September to October",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 8,
+    "name": "Dubai",
+    "lat": 25.2048,
+    "lon": 55.2708,
+    "country": "United Arab Emirates",
+    "tagline": "Modern oasis in the desert",
+    "imageUrl": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Dubai is known for luxury shopping, ultramodern architecture, and lively nightlife.",
+    "population": 3331000,
+    "timezone": "GST (UTC+4)",
+    "visited": false,
+    "tags": ["luxury", "urban", "desert"],
+    "website": "https://www.visitdubai.com/en",
+    "bestTimeToVisit": "November to March",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 9,
+    "name": "Rio de Janeiro",
+    "lat": -22.9068,
+    "lon": -43.1729,
+    "country": "Brazil",
+    "tagline": "Carnival capital with breathtaking views",
+    "imageUrl": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Rio is famous for its carnival, beaches, and the iconic Christ the Redeemer statue.",
+    "population": 6748000,
+    "timezone": "BRT (UTC-3)",
+    "visited": false,
+    "tags": ["beaches", "festival", "nature"],
+    "website": "https://riotur.rio/en/",
+    "bestTimeToVisit": "December to March",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 10,
+    "name": "Cape Town",
+    "lat": -33.9249,
+    "lon": 18.4241,
+    "country": "South Africa",
+    "tagline": "Where mountains meet the sea",
+    "imageUrl": "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Cape Town features Table Mountain, stunning coastlines, and rich biodiversity.",
+    "population": 4337000,
+    "timezone": "SAST (UTC+2)",
+    "visited": false,
+    "tags": ["nature", "mountains", "beaches"],
+    "website": "https://www.capetown.travel/",
+    "bestTimeToVisit": "October to April",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 11,
+    "name": "Bangkok",
+    "lat": 13.7563,
+    "lon": 100.5018,
+    "country": "Thailand",
+    "tagline": "Vibrant street life and golden temples",
+    "imageUrl": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Bangkok is known for ornate shrines, vibrant street markets, and lively nightlife.",
+    "population": 8281000,
+    "timezone": "ICT (UTC+7)",
+    "visited": false,
+    "tags": ["culture", "food", "urban"],
+    "website": "https://www.tourismthailand.org/Destinations/Provinces/Bangkok/451",
+    "bestTimeToVisit": "November to February",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  },
+  {
+    "id": 12,
+    "name": "Istanbul",
+    "lat": 41.0082,
+    "lon": 28.9784,
+    "country": "Turkey",
+    "tagline": "Bridge between Europe and Asia",
+    "imageUrl": "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?ixlib=rb-4.0.3&w=800&q=80",
+    "description": "Istanbul uniquely straddles two continents and offers rich history and vibrant culture.",
+    "population": 15460000,
+    "timezone": "TRT (UTC+3)",
+    "visited": false,
+    "tags": ["historic", "culture", "urban"],
+    "website": "https://www.istanbul-touristinformation.com/",
+    "bestTimeToVisit": "April to May and September to November",
+    "posts": [],
+    "visitedBy": [],
+    "photos": []
+  }
+] 

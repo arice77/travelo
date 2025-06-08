@@ -1,7 +1,9 @@
 import React, { useEffect, useState, Suspense, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, PlusCircle, Globe, Search, MapPin, DollarSign, X, Image, Target, Clock, Award, BookOpen, Loader } from 'lucide-react';
+import { User, PlusCircle, Search, MapPin, DollarSign, X, Image, Target, Clock, Award, BookOpen, Loader, ArrowUp, Menu } from 'lucide-react';
 import OptimizedImage from './components/OptimizedImage';
+import worldMapPinLogo from './assets/worldmappin_claim_logo.png';
+import worldMapPinIcon from './assets/worldmappin_globepin_trans.png';
 
 // Lazy load modals
 const AdModal = React.lazy(() => import('./components/AdModal'));
@@ -42,6 +44,7 @@ const HomePage = () => {
   const [visiblePosts, setVisiblePosts] = useState([]);
   const [page, setPage] = useState(1);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   // Define advertising plans
   const adPlans = [
@@ -498,582 +501,19 @@ const HomePage = () => {
     }
   };
 
-  const styles = {
-    pageContainer: {
-      fontFamily: "'Inter', sans-serif",
-      backgroundColor: '#f4f7f6',
-      margin: 0,
-      padding: 0,
-      width: '100%',
-      minHeight: '100vh',
-    },
-    navigationBar: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      padding: '20px 5%',
-      backgroundColor: 'white',
-      boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-    },
-    logo: {
-      display: 'flex',
-      alignItems: 'center',
-      fontWeight: 700,
-      fontSize: '1.5em',
-      color: '#2C3E50',
-    },
-    navContainer: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '20px',
-    },
-    navItem: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-      cursor: 'pointer',
-      color: '#2C3E50',
-      transition: 'color 0.3s ease',
-      textDecoration: 'none',
-    },
-    navItemHover: {
-      color: '#4A90E2',
-    },
-    contentWrapper: {
-      maxWidth: '100%',
-      padding: '0',
-    },
-    heroSection: {
-      backgroundImage: 'linear-gradient(135deg, #4A90E2, #3CB371), url(https://images.unsplash.com/photo-1469854523086-cc02fe5d8800)',
-      backgroundBlendMode: 'overlay',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      animation: 'fadeIn 1s ease-out',
-      color: 'white',
-      padding: '60px 5%',
-      textAlign: 'center',
-      position: 'relative',
-      overflow: 'hidden',
-    },
-    heroOverlay: {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      background: 'rgba(0,0,0,0.1)',
-      zIndex: 1,
-    },
-    heroContent: {
-      position: 'relative',
-      zIndex: 2,
-      maxWidth: '800px',
-      margin: '0 auto',
-    },
-    heroTitle: {
-      fontSize: '3em',
-      fontWeight: 700,
-      marginBottom: '20px',
-      textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
-    },
-    heroSubtitle: {
-      fontSize: '1.2em',
-      opacity: 0.9,
-      marginBottom: '30px',
-    },
-    searchContainer: {
-      display: 'flex',
-      maxWidth: '600px',
-      margin: '0 auto',
-      backgroundColor: 'white',
-      borderRadius: '50px',
-      boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
-      transition: 'all 0.3s ease',
-      '&:focus-within': {
-        transform: 'scale(1.02)',
-        boxShadow: '0 15px 30px rgba(0,0,0,0.15)',
-      }
-    },
-    searchInput: {
-      flex: 1,
-      padding: '15px 25px',
-      border: 'none',
-      borderRadius: '50px 0 0 50px',
-      fontSize: '1em',
-      backgroundColor: 'transparent',
-    },
-    searchButton: {
-      backgroundColor: '#3CB371',
-      color: 'white',
-      border: 'none',
-      padding: '10px 25px',
-      borderRadius: '0 50px 50px 0',
-      cursor: 'pointer',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    
-    navIcons: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '20px',
-    },
-    postsSection: {
-      padding: '40px 5%',
-    },
-    postGrid: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
-      gap: '25px',
-    },
-    postCard: {
-      backgroundColor: 'white',
-      borderRadius: '15px',
-      overflow: 'hidden',
-      boxShadow: '0 10px 25px rgba(0,0,0,0.08)',
-      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-      cursor: 'pointer',
-      position: 'relative',
-      animation: 'slideUp 0.5s ease-out',
-      '&:hover': {
-      transform: 'translateY(-10px)',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.12)',
-      }
-    },
-    postImage: {
-      width: '100%',
-      height: '200px',
-      objectFit: 'cover',
-    },
-    postContent: {
-      padding: '20px',
-    },
-    postTitle: {
-      fontSize: '1.2em',
-      fontWeight: 600,
-      marginBottom: '10px',
-      color: '#2C3E50',
-    },
-    postDescription: {
-      color: '#7F8C8D',
-      marginBottom: '15px',
-    },
-    postFooter: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      borderTop: '1px solid #ECF0F1',
-      padding: '10px 20px',
-    },
-    categoryChips: {
-      display: 'flex',
-      justifyContent: 'center',
-      gap: '10px',
-      marginBottom: '30px',
-      position: 'sticky',
-      top: '70px',
-      zIndex: 90,
-      backgroundColor: 'rgba(255, 255, 255, 0.9)',
-      backdropFilter: 'blur(10px)',
-      padding: '15px 0',
-      transition: 'all 0.3s ease',
-    },
-    chip: {
-      backgroundColor: 'white',
-      padding: '8px 15px',
-      borderRadius: '50px',
-      fontSize: '0.9em',
-      boxShadow: '0 4px 10px rgba(0,0,0,0.05)',
-      cursor: 'pointer',
-      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-      '&:hover': {
-        transform: 'translateY(-2px)',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-      }
-    },
-    activeChip: {
-      backgroundColor: '#4A90E2',
-      color: 'white',
-    },
-    // New styles for advertising features
-    advertiseButton: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-      backgroundColor: '#f39c12',
-      color: 'white',
-      padding: '8px 15px',
-      borderRadius: '50px',
-      cursor: 'pointer',
-      fontWeight: 600,
-      transition: 'background-color 0.3s',
-      border: 'none',
-      outline: 'none',
-    },
-    adBanner: {
-      width: '100%',
-      backgroundColor: '#fff8e1',
-      padding: '15px',
-      borderBottom: '1px solid #ffe082',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-    },
-    adContent: {
-      flex: 1,
-    },
-    adTitle: {
-      fontWeight: 600,
-      color: '#2C3E50',
-      marginBottom: '5px',
-    },
-    adDescription: {
-      fontSize: '0.9em',
-      color: '#7F8C8D',
-    },
-    adLink: {
-      marginLeft: '20px',
-      padding: '8px 15px',
-      backgroundColor: '#4A90E2',
-      color: 'white',
-      borderRadius: '4px',
-      textDecoration: 'none',
-      fontWeight: 500,
-      fontSize: '0.9em',
-    },
-    modalOverlay: {
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      zIndex: 1000,
-      padding: '16px',
-    },
-    modalContent: {
-      backgroundColor: 'white',
-      borderRadius: '8px',
-      maxWidth: '900px',
-      width: '100%',
-      maxHeight: '85vh',
-      overflowY: 'auto',
-      padding: '24px',
-      position: 'relative',
-      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-    },
-    modalClose: {
-      position: 'absolute',
-      top: '15px',
-      right: '15px',
-      cursor: 'pointer',
-      color: '#7F8C8D',
-    },
-    modalTitle: {
-      fontSize: '1.5em',
-      fontWeight: 600,
-      marginBottom: '20px',
-      color: '#2C3E50',
-    },
-    formGroup: {
-      marginBottom: '20px',
-    },
-    label: {
-      display: 'block',
-      marginBottom: '8px',
-      fontWeight: 500,
-      color: '#2C3E50',
-    },
-    input: {
-      width: '100%',
-      padding: '12px 15px',
-      borderRadius: '4px',
-      border: '1px solid #ddd',
-      fontSize: '1em',
-    },
-    textarea: {
-      width: '100%',
-      padding: '12px 15px',
-      borderRadius: '4px',
-      border: '1px solid #ddd',
-      fontSize: '1em',
-      minHeight: '100px',
-      resize: 'vertical',
-    },
-    submitButton: {
-      backgroundColor: '#3CB371',
-      color: 'white',
-      border: 'none',
-      padding: '12px 20px',
-      borderRadius: '4px',
-      fontWeight: 600,
-      cursor: 'pointer',
-      width: '100%',
-      fontSize: '1em',
-      marginBottom: '10px',
-    },
-    testButton: {
-      backgroundColor: '#64748b',
-      color: 'white',
-      border: 'none',
-      padding: '12px 20px',
-      borderRadius: '4px',
-      fontWeight: 600,
-      cursor: 'pointer',
-      width: '100%',
-      fontSize: '1em',
-    },
-    buttonGroup: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '10px',
-    },
-    modalHeader: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '24px',
-    },
-    plansGrid: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-      gap: '24px',
-      marginBottom: '32px',
-    },
-    planCard: {
-      border: '1px solid #e5e7eb',
-      borderRadius: '8px',
-      padding: '24px',
-      cursor: 'pointer',
-      transition: 'all 0.3s ease',
-      '&:hover': {
-        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-      },
-    },
-    selectedPlan: {
-      border: '2px solid #3B82F6',
-      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-    },
-    planIcon: {
-      width: '48px',
-      height: '48px',
-      borderRadius: '50%',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'white',
-      marginBottom: '16px',
-    },
-    planTitle: {
-      fontSize: '1.25rem',
-      fontWeight: 'bold',
-      marginBottom: '8px',
-    },
-    planPrice: {
-      fontSize: '1.5rem',
-      fontWeight: 'bold',
-      marginBottom: '16px',
-    },
-    featuresList: {
-      listStyle: 'none',
-      padding: 0,
-      margin: 0,
-    },
-    featureItem: {
-      display: 'flex',
-      alignItems: 'center',
-      fontSize: '0.875rem',
-      color: '#4B5563',
-      marginBottom: '8px',
-    },
-    checkmark: {
-      marginRight: '8px',
-      color: '#10B981',
-    },
-    adForm: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '24px',
-    },
-    formRow: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-      gap: '24px',
-    },
-    select: {
-      width: '100%',
-      padding: '12px 15px',
-      borderRadius: '4px',
-      border: '1px solid #ddd',
-      fontSize: '1em',
-      backgroundColor: 'white',
-    },
-    fileInput: {
-      width: '100%',
-      padding: '12px 15px',
-      borderRadius: '4px',
-      border: '1px solid #ddd',
-      fontSize: '1em',
-    },
-    imageUploadContainer: {
-      border: '2px dashed #ddd',
-      borderRadius: '8px',
-      padding: '20px',
-      textAlign: 'center',
-      backgroundColor: '#f8fafc',
-      cursor: 'pointer',
-      transition: 'all 0.3s ease',
-      marginBottom: '10px',
-    },
-    imagePreviewContainer: {
-      display: 'flex',
-      gap: '10px',
-      flexWrap: 'wrap',
-      marginTop: '10px',
-    },
-    imagePreview: {
-      width: '100px',
-      height: '100px',
-      objectFit: 'cover',
-      borderRadius: '4px',
-      border: '1px solid #ddd',
-    },
-    imagePreviewWrapper: {
-      position: 'relative',
-      width: '100px',
-      height: '100px',
-    },
-    removeImageButton: {
-      position: 'absolute',
-      top: '-8px',
-      right: '-8px',
-      backgroundColor: 'white',
-      border: '1px solid #ddd',
-      borderRadius: '50%',
-      width: '20px',
-      height: '20px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      cursor: 'pointer',
-      color: '#ef4444',
-      fontSize: '14px',
-      boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-    },
-    imageError: {
-      color: '#ef4444',
-      fontSize: '0.875rem',
-      marginTop: '4px',
-    },
-    uploadIcon: {
-      marginBottom: '8px',
-      color: '#64748b',
-    },
-    uploadText: {
-      color: '#64748b',
-      marginBottom: '4px',
-    },
-    uploadSubText: {
-      color: '#94a3b8',
-      fontSize: '0.875rem',
-    },
-    loadingContainer: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '40px',
-      textAlign: 'center',
-    },
-    loadingSpinner: {
-      width: '40px',
-      height: '40px',
-      border: '4px solid #f3f3f3',
-      borderTop: '4px solid #3498db',
-      borderRadius: '50%',
-      animation: 'spin 1s linear infinite, fadeIn 0.5s ease-out',
-      marginBottom: '20px',
-    },
-    errorContainer: {
-      textAlign: 'center',
-      padding: '40px',
-    },
-    errorText: {
-      color: '#ef4444',
-      marginBottom: '20px',
-    },
-    retryButton: {
-      backgroundColor: '#3B82F6',
-      color: 'white',
-      padding: '10px 20px',
-      borderRadius: '8px',
-      border: 'none',
-      cursor: 'pointer',
-      transition: 'background-color 0.3s',
-    },
-    emptyContainer: {
-      textAlign: 'center',
-      padding: '40px',
-      color: '#666',
-    },
-    refreshContainer: {
-      display: 'flex',
-      justifyContent: 'flex-end',
-      padding: '0 20px',
-      marginBottom: '20px',
-    },
-    refreshButton: {
-      backgroundColor: '#4A90E2',
-      color: 'white',
-      padding: '8px 16px',
-      borderRadius: '20px',
-      border: 'none',
-      cursor: 'pointer',
-      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-      fontSize: '0.9em',
-      fontWeight: '500',
-      boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-      '&:hover': {
-        transform: 'translateY(-2px) scale(1.05)',
-        boxShadow: '0 8px 16px rgba(0,0,0,0.15)',
-      }
-    },
-    '@keyframes fadeIn': {
-      from: { opacity: 0 },
-      to: { opacity: 1 }
-    },
-    '@keyframes slideUp': {
-      from: { transform: 'translateY(20px)', opacity: 0 },
-      to: { transform: 'translateY(0)', opacity: 1 }
-    },
-    '@keyframes pulse': {
-      '0%': { backgroundPosition: '200% 0' },
-      '100%': { backgroundPosition: '-200% 0' }
-    },
-  };
+  // Remove the massive styles object - we'll use Tailwind classes instead
 
   const [activeCategory, setActiveCategory] = useState('All');
   const categories = ['All', 'Adventure', 'Culture', 'Nature', 'Food'];
 
-  // Add loading skeleton
+  // Premium Post Skeleton with Tailwind - Mobile Optimized
   const PostSkeleton = () => (
-    <div style={{
-      ...styles.postCard,
-      animation: 'pulse 1.5s infinite',
-      background: 'linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%)',
-      backgroundSize: '200% 100%',
-    }}>
-      <div style={{ height: '200px', backgroundColor: '#e0e0e0' }} />
-      <div style={styles.postContent}>
-        <div style={{ height: '24px', width: '80%', backgroundColor: '#e0e0e0', marginBottom: '10px' }} />
-        <div style={{ height: '60px', width: '100%', backgroundColor: '#e0e0e0' }} />
+    <div className="bg-white/60 p-2 rounded-2xl sm:rounded-3xl shadow-lg border border-stone-200/50 backdrop-blur-sm">
+      <div className="bg-stone-200 h-48 sm:h-52 rounded-xl sm:rounded-2xl animate-pulse" />
+      <div className="p-3 sm:p-4">
+        <div className="h-4 sm:h-5 bg-stone-200 rounded-lg w-4/5 mb-3 sm:mb-4 animate-pulse" />
+        <div className="h-3 bg-stone-200 rounded-lg w-full mb-2 animate-pulse" />
+        <div className="h-3 bg-stone-200 rounded-lg w-2/4 animate-pulse" />
       </div>
     </div>
   );
@@ -1081,7 +521,7 @@ const HomePage = () => {
   const renderPosts = () => {
     if (isLoading && recentPosts.length === 0) {
       return (
-        <div style={styles.postGrid}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {Array(6).fill(null).map((_, index) => (
             <PostSkeleton key={index} />
           ))}
@@ -1091,8 +531,8 @@ const HomePage = () => {
 
     if (error && recentPosts.length === 0) {
       return (
-        <div style={styles.errorContainer}>
-          <p style={styles.errorText}>{error}</p>
+        <div className="text-center py-12 sm:py-16 px-4">
+          <p className="text-red-500 mb-6 text-base sm:text-lg">{error}</p>
           <button 
             onClick={() => {
               localStorage.removeItem('cachedPosts');
@@ -1100,7 +540,7 @@ const HomePage = () => {
               setLastFetchTime(null);
               fetchRecentPosts();
             }}
-            style={styles.retryButton}
+            className="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-white bg-gradient-to-r from-orange-500 to-amber-500 shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-amber-600 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
           >
             Try Again
           </button>
@@ -1110,15 +550,15 @@ const HomePage = () => {
 
     if (recentPosts.length === 0) {
       return (
-        <div style={styles.emptyContainer}>
-          <p>No posts found. Check back later for amazing travel stories!</p>
+        <div className="text-center py-12 sm:py-16 px-4">
+          <p className="text-gray-600 text-base sm:text-lg">No posts found. Check back later for amazing travel stories!</p>
         </div>
       );
     }
 
     return (
       <>
-        <div style={styles.postGrid}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {visiblePosts.map((post, index) => {
             let imageUrl = '';
             try {
@@ -1131,44 +571,47 @@ const HomePage = () => {
             return (
               <div 
                 key={index} 
-                style={styles.postCard}
+                className="bg-white/60 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2 group border border-stone-200/50 backdrop-blur-sm"
                 onClick={() => handlePostClick(post)}
               >
                 {imageUrl && (
-                  <OptimizedImage 
-                    src={imageUrl} 
-                    alt={post.title} 
-                    style={styles.postImage}
-                  />
+                  <div className="relative overflow-hidden h-48 sm:h-52">
+                    <OptimizedImage 
+                      src={imageUrl} 
+                      alt={post.title} 
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  </div>
                 )}
-                <div style={styles.postContent}>
-                  <h3 style={styles.postTitle}>{post.title}</h3>
-                  <p style={styles.postDescription}>
+                <div className="p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-stone-800 mb-2 sm:mb-3 line-clamp-2 h-12 sm:h-14 group-hover:text-orange-600 transition-colors duration-300">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-stone-600 mb-3 sm:mb-4 line-clamp-3 h-16 sm:h-20">
                     {post.body.replace(/!\[.*?\]\(.*?\)/g, '').substring(0, 150)}...
                   </p>
                 </div>
-                <div style={styles.postFooter}>
-                  <span>{new Date(post.created).toLocaleDateString()}</span>
-                  <span style={{color: '#4A90E2'}}>Read more</span>
+                <div className="flex justify-between items-center border-t border-stone-200/80 px-4 sm:px-6 py-3 sm:py-4 bg-stone-50/50">
+                  <span className="text-xs sm:text-sm text-stone-500 font-medium">{new Date(post.created).toLocaleDateString()}</span>
+                  <span className="text-orange-500 font-semibold text-xs sm:text-sm group-hover:text-orange-600 transition-colors duration-300 flex items-center gap-1">
+                    Read more <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                  </span>
                 </div>
               </div>
             );
           })}
         </div>
         {visiblePosts.length < filteredPosts.length && (
-          <div ref={observerTarget} style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            padding: '20px' 
-          }}>
-            <Loader size={24} style={{ animation: 'spin 1s linear infinite' }} />
+          <div ref={observerTarget} className="flex justify-center py-8 sm:py-10">
+            <Loader size={24} className="sm:w-7 sm:h-7 animate-spin text-orange-500" />
           </div>
         )}
       </>
     );
   };
 
-  // Add scroll to top button
+  // Scroll to top button with Tailwind - Mobile Optimized
   const ScrollToTop = () => {
     const [isVisible, setIsVisible] = useState(false);
 
@@ -1188,227 +631,336 @@ const HomePage = () => {
     return isVisible ? (
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        style={{
-          position: 'fixed',
-          bottom: '90px',
-          right: '20px',
-          backgroundColor: '#4A90E2',
-          color: 'white',
-          width: '40px',
-          height: '40px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          border: 'none',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-          transition: 'all 0.3s ease',
-          zIndex: 99,
-          animation: 'fadeIn 0.3s ease-out',
-          '&:hover': {
-            transform: 'translateY(-3px)',
-            boxShadow: '0 6px 16px rgba(0,0,0,0.2)',
-          }
-        }}
+        className="fixed bottom-16 sm:bottom-20 right-4 sm:right-6 bg-orange-500 hover:bg-orange-600 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 z-50 animate-fadeIn"
       >
-        ↑
+        <ArrowUp size={16} className="sm:w-5 sm:h-5" />
       </button>
     ) : null;
   };
 
-  return (
-    <div style={styles.pageContainer}>
-      {/* Add ScrollToTop component */}
-      <ScrollToTop />
-      {/* Display Ad Banner if there's a current ad */}
-      {currentAd && (
-        <div style={{
-          ...styles.adBanner,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '20px',
-          padding: '20px 5%',
-          backgroundColor: '#fff',
-          borderBottom: '1px solid #e5e7eb'
-        }}>
-          {(currentAd.image || (currentAd.images && currentAd.images.length > 0)) && (
-            <div style={{
-              flexShrink: 0,
-              width: '120px',
-              height: '120px',
-              borderRadius: '8px',
-              overflow: 'hidden'
-            }}>
-              <OptimizedImage 
-                src={currentAd.image || currentAd.images[0]} 
-                alt={currentAd.companyName}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover'
-                }}
+  // Enhanced Hero Section
+  const renderHeroSection = () => (
+    <div className="relative h-80 sm:h-96 md:h-[28rem] lg:h-96 flex items-center justify-center overflow-hidden">
+      {/* Multi-layered Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-orange-400 via-amber-500 via-red-500 to-rose-500"></div>
+      <div className="absolute inset-0 bg-gradient-to-tr from-yellow-400/30 via-orange-500/40 to-pink-500/30"></div>
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3')] bg-cover bg-center mix-blend-soft-light opacity-50"></div>
+      
+      {/* Enhanced Floating Elements - Responsive sizes */}
+      <div className="absolute top-8 left-4 sm:top-16 sm:left-8 w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 bg-gradient-to-br from-orange-300/30 to-amber-300/20 rounded-full blur-2xl animate-pulse"></div>
+      <div className="absolute bottom-8 right-4 sm:bottom-16 sm:right-8 w-32 h-32 sm:w-40 sm:h-40 md:w-56 md:h-56 bg-gradient-to-br from-rose-300/25 to-pink-300/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="absolute top-1/2 left-1/5 sm:left-1/4 w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-yellow-300/25 to-orange-300/15 rounded-full blur-xl animate-bounce"></div>
+      <div className="absolute bottom-1/3 right-1/4 sm:right-1/3 w-16 h-16 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-gradient-to-br from-amber-300/20 to-orange-300/10 rounded-full blur-xl animate-pulse delay-500"></div>
+
+      {/* Enhanced Hero Content */}
+      <div className="relative z-10 text-center px-4 sm:px-6 w-full">
+        {/* Hero Logo & Content */}
+        <div className="flex flex-col items-center space-y-4 sm:space-y-5">
+          {/* Eye-Catching Logo Design */}
+          <div className="relative group">
+            <div className="absolute -inset-3 bg-white/25 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+            <div className="relative bg-white/95 backdrop-blur-xl p-5 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl shadow-2xl border border-white/60 transition-all duration-500 hover:scale-105 hover:bg-white hover:shadow-3xl">
+              <img 
+                src={worldMapPinLogo} 
+                alt="WorldMapPin" 
+                className="h-18 sm:h-20 md:h-24 lg:h-28 w-auto drop-shadow-lg transition-transform duration-500 group-hover:scale-110"
               />
             </div>
-          )}
-          <div style={styles.adContent}>
-            <div style={{
-              ...styles.adTitle,
-              fontSize: '1.2em',
-              marginBottom: '8px'
-            }}>
-              {currentAd.companyName} - {currentAd.plan} Plan
+          </div>
+
+          {/* Compact Description */}
+          <div className="text-center space-y-2 sm:space-y-3">
+            <h1 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-white/90 leading-relaxed max-w-lg mx-auto px-4">
+              <span className="bg-gradient-to-r from-white via-yellow-100 to-white bg-clip-text text-transparent drop-shadow-sm">
+                Discover incredible travel stories from adventurers around the globe
+              </span>
+            </h1>
+            <div className="flex items-center justify-center space-x-2 text-white/60">
+              <div className="w-8 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+              <span className="text-xs font-medium tracking-wide">PIN YOUR WORLD</span>
+              <div className="w-8 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
             </div>
-            <div style={{
-              ...styles.adDescription,
-              marginBottom: '10px'
-            }}>
-              {currentAd.description}
+          </div>
+        </div>
+
+        {/* Premium Search Bar - Mobile Optimized */}
+        <div className="max-w-2xl mx-auto px-4">
+          <div className="relative bg-white/90 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-2xl p-1.5 sm:p-2 transition-all duration-500 hover:bg-white focus-within:bg-white focus-within:scale-105 border border-white/20">
+            <div className="flex items-center">
+              <input 
+                type="text" 
+                placeholder="Search destinations, stories..." 
+                className="flex-1 px-3 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg bg-transparent border-none outline-none text-gray-800 placeholder-gray-500 font-medium"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <button className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 hover:from-orange-600 hover:via-red-600 hover:to-pink-600 text-white px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 rounded-xl sm:rounded-2xl transition-all duration-500 transform hover:scale-110 hover:-translate-y-0.5 shadow-lg hover:shadow-xl group">
+                <Search size={16} className="sm:w-5 sm:h-5 md:w-6 md:h-6 group-hover:scale-125 group-hover:rotate-12 transition-transform duration-500" />
+              </button>
             </div>
-            {currentAd.targetAudience && (
-              <div style={{
-                fontSize: '0.9em',
-                color: '#666',
-                marginBottom: '8px'
-              }}>
-                Target Audience: {currentAd.targetAudience}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Mobile Menu Component
+  const MobileMenu = () => (
+    <div className={`fixed inset-0 z-50 transition-all duration-300 ${showMobileMenu ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+      {/* Backdrop */}
+      <div 
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        onClick={() => setShowMobileMenu(false)}
+      />
+      
+      {/* Menu Panel */}
+      <div className={`absolute right-0 top-0 h-full w-72 bg-white/95 backdrop-blur-xl shadow-2xl transform transition-transform duration-300 ${showMobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="p-6">
+          {/* Close Button */}
+          <div className="flex justify-end mb-8">
+            <button 
+              onClick={() => setShowMobileMenu(false)}
+              className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200"
+            >
+              <X size={20} className="text-gray-600" />
+            </button>
+          </div>
+
+          {/* Menu Items */}
+          <nav className="space-y-4">
+            <button 
+              onClick={() => {
+                navigate('/destinations');
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 hover:bg-orange-50 text-gray-700 hover:text-orange-600 transition-all duration-300 font-medium"
+            >
+              <MapPin size={20} />
+              <span>Destinations</span>
+            </button>
+            
+            <button 
+              onClick={() => {
+                navigate('/profile');
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 hover:bg-orange-50 text-gray-700 hover:text-orange-600 transition-all duration-300 font-medium"
+            >
+              <User size={20} />
+              <span>Profile</span>
+            </button>
+            
+            <button 
+              onClick={() => {
+                navigate('/publish');
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 hover:bg-orange-50 text-gray-700 hover:text-orange-600 transition-all duration-300 font-medium"
+            >
+              <PlusCircle size={20} />
+              <span>Publish</span>
+            </button>
+            
+            <div className="h-px bg-gray-200 my-4"></div>
+            
+            <button 
+              onClick={() => {
+                setShowAdModal(true);
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <DollarSign size={20} />
+              <span>Advertise</span>
+            </button>
+            
+            <button 
+              onClick={() => {
+                setShowGuidesModal(true);
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <BookOpen size={20} />
+              <span>Guides</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-25 to-rose-50 font-inter w-full relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-100/40 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-amber-100/30 via-transparent to-transparent"></div>
+      <ScrollToTop />
+      
+      {/* Premium Ad Banner - Mobile Optimized */}
+      {currentAd && (
+        <div className="bg-gradient-to-r from-orange-100 to-amber-100 border-b border-orange-200 px-4 sm:px-6 py-4 sm:py-6">
+          <div className="w-full flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+            {(currentAd.image || (currentAd.images && currentAd.images.length > 0)) && (
+              <div className="flex-shrink-0 w-full sm:w-24 md:w-32 h-24 md:h-32 rounded-2xl overflow-hidden shadow-lg">
+                <OptimizedImage 
+                  src={currentAd.image || currentAd.images[0]} 
+                  alt={currentAd.companyName}
+                  className="w-full h-full object-cover"
+                />
               </div>
             )}
+            <div className="flex-1 min-w-0">
+              <div className="text-lg sm:text-xl font-bold text-gray-800 mb-2">
+                {currentAd.companyName} - {currentAd.plan} Plan
+              </div>
+              <div className="text-gray-600 mb-3 leading-relaxed text-sm sm:text-base">
+                {currentAd.description}
+              </div>
+              {currentAd.targetAudience && (
+                <div className="text-xs sm:text-sm text-gray-500 mb-2">
+                  Target Audience: {currentAd.targetAudience}
+                </div>
+              )}
+            </div>
+            <a 
+              href={currentAd.websiteUrl} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl whitespace-nowrap text-center text-sm sm:text-base"
+            >
+              Learn More →
+            </a>
           </div>
-          <a 
-            href={currentAd.websiteUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            style={{
-              ...styles.adLink,
-              whiteSpace: 'nowrap',
-              padding: '10px 20px',
-              backgroundColor: '#4A90E2',
-              color: 'white',
-              borderRadius: '6px',
-              textDecoration: 'none',
-              fontWeight: '500',
-              transition: 'all 0.3s ease',
-              boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-              ':hover': {
-                backgroundColor: '#357ABD',
-                transform: 'translateY(-1px)'
-              }
-            }}
-          >
-            Learn More
-          </a>
         </div>
       )}
 
-      <div style={styles.heroSection}>
-        <div style={styles.heroOverlay}></div>
-        <div style={styles.heroContent}>
-          <h1 style={styles.heroTitle}>Explore the World</h1>
-          <p style={styles.heroSubtitle}>
-            Discover incredible travel stories from adventurers around the globe
-          </p>
-          <div style={styles.searchContainer}>
-            <input 
-              type="text" 
-              placeholder="Search destinations, stories..." 
-              style={styles.searchInput}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <button style={styles.searchButton}>
-              <Search size={20} />
-            </button>
-          </div>
-        </div>
-      </div>
+      {/* Enhanced Hero Section */}
+      {renderHeroSection()}
 
-      <div style={styles.navigationBar}>
-        <div style={styles.logo}>
-          <Globe size={30} style={{marginRight: '10px'}} /> Travelo
-        </div>
-        <div style={styles.navContainer}>
-          <div 
-            style={styles.navItem} 
-            onClick={() => navigate('/destinations')}
-            onMouseEnter={(e) => e.currentTarget.style.color = styles.navItemHover.color}
-            onMouseLeave={(e) => e.currentTarget.style.color = styles.navItem.color}
-          >
-            <MapPin size={20} /> Destinations
-          </div>
-          <div 
-            style={styles.navItem} 
-            onClick={() => navigate('/profile')}
-            onMouseEnter={(e) => e.currentTarget.style.color = styles.navItemHover.color}
-            onMouseLeave={(e) => e.currentTarget.style.color = styles.navItem.color}
-          >
-            <User size={20} /> Profile
-          </div>
-          <div 
-            style={styles.navItem} 
-            onClick={() => navigate('/publish')}
-            onMouseEnter={(e) => e.currentTarget.style.color = styles.navItemHover.color}
-            onMouseLeave={(e) => e.currentTarget.style.color = styles.navItem.color}
-          >
-            <PlusCircle size={20} /> Publish
-          </div>
-          <div 
-            style={styles.advertiseButton} 
-            onClick={() => setShowAdModal(true)}
-          >
-            <DollarSign size={20} /> Advertise
-          </div>
-          <div 
-              style={{
-              ...styles.navItem,
-              backgroundColor: '#10B981',
-              color: 'white',
-              padding: '8px 15px',
-              borderRadius: '50px',
-              marginLeft: '10px'
-            }}
-            onClick={() => setShowGuidesModal(true)}
-          >
-            <BookOpen size={20} /> Travel Guides
-            </div>
-        </div>
-        </div>
-
-      <div style={styles.postsSection}>
-        {renderPosts()}
-      </div>
-
-      {/* Wrap modals in Suspense */}
-      <Suspense fallback={
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.5)',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 1000
-        }}>
-          <div style={{
-            backgroundColor: 'white',
-            padding: '20px',
-            borderRadius: '8px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px'
-          }}>
-            <Loader size={24} className="animate-spin" />
-            <span>Loading...</span>
-            </div>
+      {/* Enhanced Navigation - Mobile Optimized */}
+      <nav className="bg-white/80 backdrop-blur-xl shadow-lg sticky top-0 z-40 border-b border-gradient-to-r from-orange-200/50 via-amber-200/50 to-rose-200/50 relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-orange-50/30 via-amber-50/20 to-rose-50/30"></div>
+        <div className="w-full px-4 sm:px-6 py-3 sm:py-4">
+          <div className="flex justify-between items-center relative z-10">
+            {/* Enhanced Logo */}
+            <div className="flex items-center space-x-3 sm:space-x-4 cursor-pointer group">
+              <div className="bg-white/80 backdrop-blur-sm p-2 sm:p-3 rounded-xl sm:rounded-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg group-hover:shadow-xl border border-white/40">
+                <img 
+                  src={worldMapPinIcon} 
+                  alt="WorldMapPin Icon" 
+                  className="h-8 sm:h-10 md:h-12 w-auto drop-shadow-sm"
+                />
               </div>
+              <div className="flex flex-col">
+                <span className="text-xl sm:text-2xl md:text-3xl font-black bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 bg-clip-text text-transparent tracking-tight font-sans">
+                  WORLDMAPPIN
+                </span>
+                <span className="text-xs sm:text-sm text-black font-semibold tracking-widest font-mono">PIN YOUR WORLD</span>
+              </div>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-2">
+              <button 
+                onClick={() => navigate('/destinations')}
+                className="px-3 lg:px-4 py-2 rounded-full font-semibold text-stone-600 bg-white/50 hover:bg-white border border-stone-200/60 shadow-sm hover:shadow-lg hover:text-orange-600 transition-all duration-300 transform hover:scale-105 flex items-center gap-2 backdrop-blur-sm text-sm lg:text-base"
+              >
+                <MapPin size={14} className="lg:w-4 lg:h-4" />
+                <span>Destinations</span>
+              </button>
+              
+              <button 
+                onClick={() => navigate('/profile')}
+                className="px-3 lg:px-4 py-2 rounded-full font-semibold text-stone-600 bg-white/50 hover:bg-white border border-stone-200/60 shadow-sm hover:shadow-lg hover:text-orange-600 transition-all duration-300 transform hover:scale-105 flex items-center gap-2 backdrop-blur-sm text-sm lg:text-base"
+              >
+                <User size={14} className="lg:w-4 lg:h-4" />
+                <span>Profile</span>
+              </button>
+              
+              <button 
+                onClick={() => navigate('/publish')}
+                className="px-3 lg:px-4 py-2 rounded-full font-semibold text-stone-600 bg-white/50 hover:bg-white border border-stone-200/60 shadow-sm hover:shadow-lg hover:text-orange-600 transition-all duration-300 transform hover:scale-105 flex items-center gap-2 backdrop-blur-sm text-sm lg:text-base"
+              >
+                <PlusCircle size={14} className="lg:w-4 lg:h-4" />
+                <span>Publish</span>
+              </button>
+              
+              <div className="w-px h-6 bg-gradient-to-b from-transparent via-stone-300 to-transparent mx-2"></div>
+              
+              <button 
+                onClick={() => setShowAdModal(true)}
+                className="px-3 lg:px-4 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 border border-orange-300 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center gap-2 text-sm lg:text-base"
+              >
+                <DollarSign size={14} className="lg:w-4 lg:h-4" />
+                <span>Advertise</span>
+              </button>
+              
+              <button 
+                onClick={() => setShowGuidesModal(true)}
+                className="px-3 lg:px-4 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 border border-orange-300 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex items-center gap-2 text-sm lg:text-base"
+              >
+                <BookOpen size={14} className="lg:w-4 lg:h-4" />
+                <span>Guides</span>
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button 
+                onClick={() => setShowMobileMenu(true)}
+                className="p-2.5 sm:p-3 rounded-2xl text-gray-600 hover:text-orange-600 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 transition-all duration-300 border border-transparent hover:border-orange-200"
+              >
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <MobileMenu />
+
+      {/* Posts Section - Mobile Optimized */}
+      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6">
+        <div className="w-full">
+          {/* Enhanced Section Header */}
+          <div className="text-center mb-12 sm:mb-16 md:mb-20 relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-100/20 via-amber-100/30 to-rose-100/20 rounded-3xl blur-3xl"></div>
+            <div className="relative z-10 py-6 sm:py-8">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-800 mb-4 sm:mb-6 md:mb-8 leading-tight px-4">
+                <span className="bg-gradient-to-r from-orange-600 via-amber-600 via-red-600 to-rose-600 bg-clip-text text-transparent">
+                  Featured
+                </span>{' '}
+                <span className="bg-gradient-to-r from-gray-700 to-gray-800 bg-clip-text text-transparent">Travel Stories</span>
+              </h2>
+              <p className="text-lg sm:text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-medium px-4">
+                Embark on extraordinary journeys through the eyes of fellow travelers
+              </p>
+              <p className="text-base sm:text-lg text-orange-600 mt-2 font-medium px-4">
+                From hidden gems to iconic destinations, discover the world one story at a time
+              </p>
+            </div>
+          </div>
+
+          {/* Posts Grid - Enhanced Mobile Layout */}
+          {renderPosts()}
+        </div>
+      </section>
+
+      {/* Enhanced Modals */}
+      <Suspense fallback={
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl flex items-center gap-4 mx-4">
+            <Loader size={24} className="animate-spin text-orange-500" />
+            <span className="text-gray-700 font-medium">Loading...</span>
+          </div>
+        </div>
       }>
         {showAdModal && (
           <AdModal 
             onClose={() => {
-    setShowAdModal(false);
+              setShowAdModal(false);
               // Check if a new ad was placed via test button
               const savedAd = localStorage.getItem('currentAd');
               if (savedAd) {
@@ -1432,7 +984,6 @@ const HomePage = () => {
         {showGuidesModal && (
           <GuidesModal 
             onClose={() => setShowGuidesModal(false)}
-            guides={guides}
             onPurchase={handleGuidePurchase}
           />
         )}

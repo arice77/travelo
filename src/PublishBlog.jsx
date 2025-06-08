@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { publishBlogPostOnHive } from './Publish';
 import { marked } from 'marked';
-import { Globe, Image, Upload, Check, AlertTriangle, X, Edit, Eye, FileText, Tag, Save, Send, Camera, AlignLeft, Home } from 'lucide-react';
+import { Image, Upload, Check, AlertTriangle, X, Edit, Eye, FileText, Tag, Save, Send, Camera, AlignLeft, Home, ArrowLeft, User, Menu } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import worldMapPinLogo from './assets/worldmappin_claim_logo.png';
 
 const BlogPostPage = () => {
   const [title, setTitle] = useState('');
@@ -18,6 +19,7 @@ const BlogPostPage = () => {
   const [excerpt, setExcerpt] = useState('');
   const [saveAsDraft, setSaveAsDraft] = useState(false);
   const [category, setCategory] = useState('travel');
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const navigate = useNavigate();
   
   const MAX_CONTENT_LENGTH = 64000; // Hive's limit
@@ -39,6 +41,67 @@ const BlogPostPage = () => {
     // Update character count
     setCharCount(content.length);
   }, [tags, content]);
+
+  // Generate avatar for user
+  const generateAvatar = (username) => {
+    const colors = [
+      '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7',
+      '#DDA0DD', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9'
+    ];
+    const colorIndex = username.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % colors.length;
+    return {
+      color: colors[colorIndex],
+      letter: username.charAt(0).toUpperCase()
+    };
+  };
+
+  // Mobile Menu Component
+  const MobileMenu = () => (
+    <div className={`fixed inset-0 z-50 transition-all duration-300 ${showMobileMenu ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+      <div 
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        onClick={() => setShowMobileMenu(false)}
+      />
+      <div className={`absolute right-0 top-0 h-full w-72 bg-white/95 backdrop-blur-xl shadow-2xl transform transition-transform duration-300 ${showMobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="p-6">
+          <div className="flex justify-end mb-8">
+            <button 
+              onClick={() => setShowMobileMenu(false)}
+              className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200"
+            >
+              <X size={20} className="text-gray-600" />
+            </button>
+          </div>
+          <nav className="space-y-4">
+            <button 
+              onClick={() => {
+                navigate('/home');
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 hover:bg-orange-50 text-gray-700 hover:text-orange-600 transition-all duration-300 font-medium"
+            >
+              <img 
+                src={worldMapPinLogo} 
+                alt="WorldMapPin Logo" 
+                className="h-5 w-auto"
+              />
+              <span>Home</span>
+            </button>
+            <button 
+              onClick={() => {
+                navigate('/profile');
+                setShowMobileMenu(false);
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 hover:bg-orange-50 text-gray-700 hover:text-orange-600 transition-all duration-300 font-medium"
+            >
+              <User size={20} />
+              <span>Profile</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  );
 
   // For handling image uploads
   const handleImageUpload = (e) => {
@@ -140,9 +203,9 @@ const BlogPostPage = () => {
   
   const getCharCountClass = (count, max) => {
     const percentage = (count / max) * 100;
-    if (percentage > 90) return {...styles.charCount, ...styles.charCountDanger};
-    if (percentage > 75) return {...styles.charCount, ...styles.charCountWarning};
-    return styles.charCount;
+    if (percentage > 90) return 'text-red-600 font-semibold';
+    if (percentage > 75) return 'text-orange-600 font-semibold';
+    return 'text-gray-500';
   };
 
   const loadDraft = () => {
@@ -162,1132 +225,429 @@ const BlogPostPage = () => {
     }
   };
 
+  const username = localStorage.getItem('username') || 'User';
+  const avatar = generateAvatar(username);
+
   return (
-    <div style={styles.pageContainer}>
-      {/* Enhanced Navigation Bar */}
-      <div style={styles.navigationBar}>
-        <div style={styles.logo} onClick={() => navigate('/home')}>
-          <Globe size={30} style={{marginRight: '10px'}} /> Travelo
-        </div>
-        <div style={styles.navLinks}>
-          <div style={styles.navLink} onClick={() => navigate('/home')}>
-            <Home size={18} />
-            <span>Home</span>
-          </div>
-          <div style={styles.navLink} onClick={() => navigate('/profile')}>
-            <img 
-              src={localStorage.getItem('profilePic') || 'https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff'} 
-              alt="Profile" 
-              style={styles.profilePic} 
-            />
-            <span>{localStorage.getItem('username') || 'User'}</span>
-          </div>
-        </div>
-      </div>
-      
-      {/* Enhanced Hero Section */}
-      <div style={styles.heroSection}>
-        <div style={styles.heroOverlay}></div>
-        <div style={styles.heroContent}>
-          <h1 style={styles.heroTitle}>Share Your Travel Experience</h1>
-          <p style={styles.heroSubtitle}>
-            Create and publish your travel stories to inspire adventurers around the world
-          </p>
-          <div style={styles.heroStats}>
-            <div style={styles.statItem}>
-              <Camera size={24} />
-              <span>Showcase Travel Photos</span>
-            </div>
-            <div style={styles.statItem}>
-              <AlignLeft size={24} />
-              <span>Tell Your Story</span>
-            </div>
-            <div style={styles.statItem}>
-              <Globe size={24} />
-              <span>Reach Global Audience</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Main Content */}
-      <div style={styles.contentWrapper}>
-        <div style={styles.publishContainer}>
-          <div style={styles.actionToolbar}>
-            <button 
-              onClick={togglePreview} 
-              style={isPreview ? {...styles.actionButton, ...styles.activeButton} : styles.actionButton}
-            >
-              {isPreview ? <Edit size={18} /> : <Eye size={18} />}
-              {isPreview ? 'Edit Mode' : 'Preview'}
-            </button>
-            <button 
-              onClick={loadDraft} 
-              style={styles.actionButton}
-            >
-              <FileText size={18} />
-              Load Draft
-            </button>
-          </div>
-          
-          {/* Form or Preview based on state */}
-          {!isPreview ? (
-            <form onSubmit={handleSubmit} style={styles.form}>
-              <div style={styles.sectionTitle}>Blog Details</div>
-              
-              <div style={styles.formGroup}>
-                <label htmlFor="title" style={styles.label}>Title</label>
-                <input
-                  type="text"
-                  id="title"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  required
-                  placeholder="Enter an engaging title for your blog post"
-                  style={styles.input}
-                  maxLength={255}
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-25 to-rose-50 font-inter relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-100/40 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-amber-100/30 via-transparent to-transparent"></div>
+
+      {/* Enhanced Mobile-Optimized Navigation Bar */}
+      <nav className="bg-white/80 backdrop-blur-xl shadow-lg sticky top-0 z-40 border-b border-gradient-to-r from-orange-200/50 via-amber-200/50 to-rose-200/50 relative mt-1">
+        <div className="absolute inset-0 bg-gradient-to-r from-orange-50/30 via-amber-50/20 to-rose-50/30"></div>
+        <div className="w-full px-4 sm:px-6 py-3 sm:py-4">
+          <div className="flex justify-between items-center relative z-10">
+            {/* Enhanced Logo */}
+            <div className="flex items-center space-x-2 sm:space-x-3 cursor-pointer group" onClick={() => navigate('/')}>
+              <div className="bg-white/80 backdrop-blur-sm p-2 sm:p-3 rounded-xl sm:rounded-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg group-hover:shadow-xl border border-white/40">
+                <img 
+                  src={worldMapPinLogo} 
+                  alt="WorldMapPin Logo" 
+                  className="h-6 sm:h-8 md:h-10 w-auto drop-shadow-sm"
                 />
               </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-orange-500/70 font-medium tracking-wide hidden sm:block">Explore • Discover • Share</span>
+              </div>
+            </div>
+
+            {/* Desktop Navigation Items */}
+            <div className="hidden md:flex items-center gap-4">
+              <button 
+                onClick={() => navigate('/home')}
+                className="flex items-center gap-2 px-4 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-amber-600 transition-all duration-300 transform hover:scale-105 text-sm lg:text-base"
+              >
+                <Home size={16} className="lg:w-5 lg:h-5" />
+                <span>Home</span>
+              </button>
               
-              <div style={styles.formGrid}>
-                <div style={styles.formGroup}>
-                  <label htmlFor="excerpt" style={styles.label}>
-                    Excerpt <span style={styles.optional}>(optional)</span>
-                  </label>
-                  <textarea
-                    id="excerpt"
-                    value={excerpt}
-                    onChange={(e) => setExcerpt(e.target.value)}
-                    placeholder="Add a short description for your post (good for SEO)"
-                    style={{...styles.textarea, ...styles.excerptTextarea}}
-                    maxLength={MAX_EXCERPT_LENGTH}
+              <button 
+                onClick={() => navigate('/profile')}
+                className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full font-semibold text-gray-700 hover:text-orange-600 transition-all duration-300 hover:bg-orange-100/50 bg-transparent border-none text-sm lg:text-base"
+              >
+                <div 
+                  className="w-6 h-6 lg:w-8 lg:h-8 rounded-full flex items-center justify-center text-white font-bold text-xs lg:text-sm shadow-sm"
+                  style={{ backgroundColor: avatar.color }}
+                >
+                  {avatar.letter}
+                </div>
+                <span>{username}</span>
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button 
+                onClick={() => setShowMobileMenu(true)}
+                className="p-2.5 rounded-2xl text-gray-600 hover:text-orange-600 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 transition-all duration-300 border border-transparent hover:border-orange-200"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <MobileMenu />
+      
+      {/* Enhanced Mobile-Optimized Hero Section */}
+      <section className="relative py-8 sm:py-12 md:py-16 px-4 sm:px-6 text-center bg-gradient-to-br from-orange-500 via-amber-500 to-rose-500 text-white overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-black/20"></div>
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black mb-3 sm:mb-4 leading-tight">
+            Share Your Travel Experience
+          </h1>
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl opacity-90 mb-6 sm:mb-8 font-medium px-2">
+            Create and publish your travel stories to inspire adventurers around the world
+          </p>
+          
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8 mt-6 sm:mt-8">
+            <div className="flex flex-col items-center gap-2 sm:gap-3">
+              <div className="bg-white/20 backdrop-blur-sm p-3 sm:p-4 rounded-full">
+                <Camera size={20} className="sm:w-6 sm:h-6" />
+              </div>
+              <span className="font-medium text-sm sm:text-base">Showcase Photos</span>
+            </div>
+            <div className="flex flex-col items-center gap-2 sm:gap-3">
+              <div className="bg-white/20 backdrop-blur-sm p-3 sm:p-4 rounded-full">
+                <AlignLeft size={20} className="sm:w-6 sm:h-6" />
+              </div>
+              <span className="font-medium text-sm sm:text-base">Tell Your Story</span>
+            </div>
+            <div className="flex flex-col items-center gap-2 sm:gap-3">
+              <div className="bg-white/20 backdrop-blur-sm p-3 sm:p-4 rounded-full">
+                <img 
+                  src={worldMapPinLogo} 
+                  alt="WorldMapPin" 
+                  className="h-5 sm:h-6 w-auto opacity-90"
+                />
+              </div>
+              <span className="font-medium text-sm sm:text-base">Global Audience</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* Main Content - Mobile Optimized */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 md:py-12 relative z-10">
+        <div className="bg-white/80 backdrop-blur-lg shadow-2xl border border-orange-200/50 rounded-2xl sm:rounded-3xl overflow-hidden">
+          {/* Action Toolbar - Mobile Optimized */}
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-0 px-4 sm:px-6 md:px-8 py-4 bg-gradient-to-r from-orange-50/50 via-amber-50/30 to-rose-50/50 border-b border-orange-200/50">
+            <h2 className="text-lg sm:text-xl font-bold text-gray-800">Create Blog Post</h2>
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              <button 
+                onClick={togglePreview} 
+                className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 text-sm sm:text-base ${
+                  isPreview 
+                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg' 
+                    : 'bg-white text-gray-700 border border-orange-200 hover:bg-orange-50'
+                }`}
+              >
+                {isPreview ? <Edit size={16} className="sm:w-5 sm:h-5" /> : <Eye size={16} className="sm:w-5 sm:h-5" />}
+                {isPreview ? 'Edit' : 'Preview'}
+              </button>
+              <button 
+                onClick={loadDraft} 
+                className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full font-semibold bg-white text-gray-700 border border-orange-200 hover:bg-orange-50 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
+              >
+                <FileText size={16} className="sm:w-5 sm:h-5" />
+                <span className="hidden sm:inline">Load </span>Draft
+              </button>
+            </div>
+          </div>
+          
+          {/* Form or Preview based on state - Mobile Optimized */}
+          {!isPreview ? (
+            <form onSubmit={handleSubmit} className="p-4 sm:p-6 md:p-8">
+              {/* Blog Details Section - Mobile Optimized */}
+              <div className="mb-6 sm:mb-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-4 sm:mb-6 pb-2 sm:pb-3 border-b border-orange-200/50">Blog Details</h3>
+                
+                <div className="mb-4 sm:mb-6">
+                  <label htmlFor="title" className="block text-sm font-semibold text-gray-700 mb-2">Title</label>
+                  <input
+                    type="text"
+                    id="title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
+                    placeholder="Enter an engaging title for your blog post"
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 text-sm sm:text-base"
+                    maxLength={255}
                   />
-                  <div style={getCharCountClass(excerpt.length, MAX_EXCERPT_LENGTH)}>
-                    {excerpt.length} / {MAX_EXCERPT_LENGTH} characters
-                  </div>
                 </div>
                 
-                <div style={styles.formGroup}>
-                  <label htmlFor="category" style={styles.label}>Category</label>
-                  <select
-                    id="category"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    style={styles.select}
-                  >
-                    {categories.map(cat => (
-                      <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
-                    ))}
-                  </select>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                  <div>
+                    <label htmlFor="excerpt" className="block text-sm font-semibold text-gray-700 mb-2">
+                      Excerpt <span className="text-gray-500 font-normal">(optional)</span>
+                    </label>
+                    <textarea
+                      id="excerpt"
+                      value={excerpt}
+                      onChange={(e) => setExcerpt(e.target.value)}
+                      placeholder="Add a short description for your post (good for SEO)"
+                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 resize-none text-sm sm:text-base"
+                      rows={3}
+                      maxLength={MAX_EXCERPT_LENGTH}
+                    />
+                    <div className={`text-xs mt-1 text-right ${getCharCountClass(excerpt.length, MAX_EXCERPT_LENGTH)}`}>
+                      {excerpt.length} / {MAX_EXCERPT_LENGTH} characters
+                    </div>
+                  </div>
                   
-                  <div style={styles.formGroup}>
-                    <label htmlFor="tags" style={{...styles.label, marginTop: '20px'}}>Tags (comma separated)</label>
-                    <div style={styles.tagInputContainer}>
-                      <Tag size={18} style={styles.tagIcon} />
-                      <input
-                        type="text"
-                        id="tags"
-                        value={tags}
-                        onChange={(e) => setTags(e.target.value)}
-                        placeholder="travel, photography, adventure, nature"
-                        style={styles.tagInput}
-                      />
+                  <div className="space-y-3 sm:space-y-4">
+                    <div>
+                      <label htmlFor="category" className="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                      <select
+                        id="category"
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 text-sm sm:text-base"
+                      >
+                        {categories.map(cat => (
+                          <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
+                        ))}
+                      </select>
                     </div>
                     
-                    {tagArray.length > 0 && (
-                      <div style={styles.tagPreview}>
-                        {tagArray.map((tag, index) => (
-                          <span key={index} style={styles.tag}>#{tag}</span>
-                        ))}
+                    <div>
+                      <label htmlFor="tags" className="block text-sm font-semibold text-gray-700 mb-2">Tags (comma separated)</label>
+                      <div className="relative">
+                        <Tag size={16} className="sm:w-5 sm:h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500" />
+                        <input
+                          type="text"
+                          id="tags"
+                          value={tags}
+                          onChange={(e) => setTags(e.target.value)}
+                          placeholder="travel, photography, adventure"
+                          className="w-full pl-8 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 text-sm sm:text-base"
+                        />
                       </div>
-                    )}
+                      
+                      {tagArray.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mt-3">
+                          {tagArray.map((tag, index) => (
+                            <span key={index} className="px-2 sm:px-3 py-1 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 rounded-full text-xs sm:text-sm font-semibold border border-orange-200/50 shadow-sm">
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
               
-              <div style={styles.sectionTitle}>Featured Image</div>
-              
-              <div style={styles.formGroup}>
-                <div style={styles.imageUploadContainer}>
+              {/* Featured Image Section - Mobile Optimized */}
+              <div className="mb-6 sm:mb-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-4 sm:mb-6 pb-2 sm:pb-3 border-b border-orange-200/50">Featured Image</h3>
+                
+                <div className="space-y-3 sm:space-y-4">
                   {!featuredImage ? (
-                    <div style={styles.imageDropzone} onClick={() => document.getElementById('file-upload').click()}>
+                    <div 
+                      onClick={() => document.getElementById('file-upload').click()}
+                      className="border-2 border-dashed border-orange-300 rounded-xl sm:rounded-2xl p-6 sm:p-8 text-center cursor-pointer hover:border-orange-400 hover:bg-orange-50/50 transition-all duration-300"
+                    >
                       <input
                         id="file-upload"
                         type="file"
                         accept="image/*"
                         onChange={handleImageUpload}
-                        style={styles.fileInput}
+                        className="hidden"
                       />
-                      <Image size={32} style={{color: '#4A90E2', marginBottom: '10px'}} />
-                      <p style={styles.dropzoneText}>Drag & drop an image here or click to browse</p>
-                      <p style={styles.dropzoneSubtext}>Supports: JPG, PNG, GIF (Max 5MB)</p>
+                      <Image size={24} className="sm:w-8 sm:h-8 mx-auto mb-3 sm:mb-4 text-orange-500" />
+                      <p className="text-base sm:text-lg font-semibold text-gray-700 mb-2">Drag & drop an image here or click to browse</p>
+                      <p className="text-xs sm:text-sm text-gray-500">Supports: JPG, PNG, GIF (Max 5MB)</p>
                     </div>
                   ) : (
-                    <div style={styles.imagePreviewContainer}>
-                      <img src={featuredImage} alt="Featured" style={styles.imagePreview} />
+                    <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg">
+                      <img src={featuredImage} alt="Featured" className="w-full h-48 sm:h-56 md:h-64 object-cover" />
                       <button 
                         type="button" 
                         onClick={() => setFeaturedImage('')}
-                        style={styles.removeImageButton}
+                        className="absolute top-3 sm:top-4 right-3 sm:right-4 bg-red-500/80 hover:bg-red-600 text-white p-2 rounded-full transition-all duration-300 transform hover:scale-110"
                       >
-                        <X size={16} />
+                        <X size={14} className="sm:w-4 sm:h-4" />
                       </button>
                     </div>
                   )}
                   
-                  <div style={styles.imageUrlContainer}>
-                    <p style={styles.orText}>
-                      <span style={{width: '80px', height: '1px', backgroundColor: '#CBD5E0'}}></span>
-                      OR
-                      <span style={{width: '80px', height: '1px', backgroundColor: '#CBD5E0'}}></span>
-                    </p>
-                    <div style={styles.urlInputContainer}>
-                      <input
-                        type="text"
-                        placeholder="Enter image URL"
-                        value={imageUrl}
-                        onChange={(e) => setImageUrl(e.target.value)}
-                        style={{...styles.input, borderTopRightRadius: 0, borderBottomRightRadius: 0}}
-                      />
-                      <button 
-                        type="button" 
-                        onClick={handleExternalImage} 
-                        style={styles.urlButton}
-                      >
-                        Use URL
-                      </button>
-                    </div>
+                  <div className="flex items-center gap-4">
+                    <div className="flex-1 h-px bg-orange-200"></div>
+                    <span className="text-xs sm:text-sm font-semibold text-gray-500">OR</span>
+                    <div className="flex-1 h-px bg-orange-200"></div>
+                  </div>
+                  
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      placeholder="Enter image URL"
+                      value={imageUrl}
+                      onChange={(e) => setImageUrl(e.target.value)}
+                      className="flex-1 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 text-sm sm:text-base"
+                    />
+                    <button 
+                      type="button" 
+                      onClick={handleExternalImage} 
+                      className="px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-amber-600 transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base"
+                    >
+                      Use URL
+                    </button>
                   </div>
                 </div>
               </div>
               
-              <div style={styles.sectionTitle}>Blog Content</div>
-              
-              <div style={styles.formGroup}>
-                <label htmlFor="content" style={styles.label}>Content</label>
-                <div style={styles.editorToolbar}>
-                  <button type="button" onClick={() => setContent(content + '# ')} style={styles.editorButton}>H1</button>
-                  <button type="button" onClick={() => setContent(content + '## ')} style={styles.editorButton}>H2</button>
-                  <button type="button" onClick={() => setContent(content + '### ')} style={styles.editorButton}>H3</button>
-                  <button type="button" onClick={() => setContent(content + '**Bold**')} style={styles.editorButton}><strong>B</strong></button>
-                  <button type="button" onClick={() => setContent(content + '*Italic*')} style={styles.editorButton}><em>I</em></button>
-                  <button type="button" onClick={() => setContent(content + '[Link](https://example.com)')} style={styles.editorButton}>Link</button>
-                  <button type="button" onClick={() => setContent(content + '![Alt text](image-url)')} style={styles.editorButton}>Image</button>
-                  <button type="button" onClick={() => setContent(content + '\n- List item\n- List item\n')} style={styles.editorButton}>List</button>
-                  <button type="button" onClick={() => setContent(content + '\n> Blockquote\n')} style={styles.editorButton}>Quote</button>
-                  <button type="button" onClick={() => setContent(content + '\n```\ncode block\n```\n')} style={styles.editorButton}>Code</button>
-                </div>
-                <textarea
-                  id="content"
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  required
-                  placeholder="Share your travel story — describe the sights, sounds, and experiences that made this journey special..."
-                  style={styles.textarea}
-                />
-                <div style={getCharCountClass(charCount, MAX_CONTENT_LENGTH)}>
-                  {charCount} / {MAX_CONTENT_LENGTH} characters
+              {/* Blog Content Section - Mobile Optimized */}
+              <div className="mb-6 sm:mb-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-4 sm:mb-6 pb-2 sm:pb-3 border-b border-orange-200/50">Blog Content</h3>
+                
+                <div className="mb-4">
+                  <label htmlFor="content" className="block text-sm font-semibold text-gray-700 mb-2">Content</label>
+                  
+                  {/* Editor Toolbar - Mobile Optimized */}
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 p-2 sm:p-3 bg-orange-50/50 rounded-xl border border-orange-200/50 mb-3 sm:mb-4">
+                    <button type="button" onClick={() => setContent(content + '# ')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">H1</button>
+                    <button type="button" onClick={() => setContent(content + '## ')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">H2</button>
+                    <button type="button" onClick={() => setContent(content + '### ')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">H3</button>
+                    <button type="button" onClick={() => setContent(content + '**Bold**')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-bold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">B</button>
+                    <button type="button" onClick={() => setContent(content + '*Italic*')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm italic text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">I</button>
+                    <button type="button" onClick={() => setContent(content + '[Link](https://example.com)')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">Link</button>
+                    <button type="button" onClick={() => setContent(content + '![Alt text](image-url)')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">Img</button>
+                    <button type="button" onClick={() => setContent(content + '\n- List item\n- List item\n')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">List</button>
+                    <button type="button" onClick={() => setContent(content + '\n> Blockquote\n')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">Quote</button>
+                    <button type="button" onClick={() => setContent(content + '\n```\ncode block\n```\n')} className="px-2 sm:px-3 py-1 bg-white border border-orange-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors">Code</button>
+                  </div>
+                  
+                  <textarea
+                    id="content"
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    required
+                    placeholder="Share your travel story — describe the sights, sounds, and experiences that made this journey special..."
+                    className="w-full px-3 sm:px-4 py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 resize-none font-mono text-xs sm:text-sm leading-relaxed"
+                    rows={12}
+                  />
+                  <div className={`text-xs mt-1 text-right ${getCharCountClass(charCount, MAX_CONTENT_LENGTH)}`}>
+                    {charCount} / {MAX_CONTENT_LENGTH} characters
+                  </div>
                 </div>
               </div>
               
-              <div style={styles.publishOptions}>
-                <label style={styles.checkboxLabel}>
+              {/* Publish Options - Mobile Optimized */}
+              <div className="mb-6 sm:mb-8">
+                <label className="flex items-center gap-3 p-3 sm:p-4 bg-orange-50/50 rounded-xl border border-orange-200/50 cursor-pointer hover:bg-orange-100/50 transition-colors">
                   <input
                     type="checkbox"
                     checked={saveAsDraft}
                     onChange={(e) => setSaveAsDraft(e.target.checked)}
-                    style={styles.checkbox}
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600 rounded focus:ring-orange-500"
                   />
-                  <span>Save as draft for later</span>
+                  <span className="font-semibold text-gray-700 text-sm sm:text-base">Save as draft for later</span>
                 </label>
               </div>
               
-              <div style={styles.buttonContainer}>
-                <button 
-                  type="submit" 
-                  disabled={loading || (!title && !saveAsDraft) || (!content && !saveAsDraft)} 
-                  style={loading ? {...styles.button, ...styles.disabledButton} : styles.button}
-                >
-                  {loading ? (
-                    <>Publishing...</>
-                  ) : saveAsDraft ? (
-                    <><Save size={18} /> Save Draft</>
-                  ) : (
-                    <><Send size={18} /> Publish Blog Post</>
-                  )}
-                </button>
-              </div>
+              {/* Submit Button - Mobile Optimized */}
+              <button 
+                type="submit" 
+                disabled={loading || (!title && !saveAsDraft) || (!content && !saveAsDraft)} 
+                className={`w-full flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg transition-all duration-300 transform ${
+                  loading || (!title && !saveAsDraft) || (!content && !saveAsDraft)
+                    ? 'bg-gray-400 cursor-not-allowed opacity-50'
+                    : 'bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 hover:scale-105 shadow-lg hover:shadow-xl text-white'
+                }`}
+              >
+                {loading ? (
+                  <>Publishing...</>
+                ) : saveAsDraft ? (
+                  <><Save size={18} className="sm:w-5 sm:h-5" /> Save Draft</>
+                ) : (
+                  <><Send size={18} className="sm:w-5 sm:h-5" /> Publish Blog Post</>
+                )}
+              </button>
             </form>
           ) : (
-            <div style={styles.previewContainer}>
-              <div style={styles.previewHeader}>
-                <h1 style={styles.previewTitle}>{title || 'Untitled Post'}</h1>
+            <div className="p-4 sm:p-6 md:p-8">
+              {/* Preview Header - Mobile Optimized */}
+              <div className="mb-6 sm:mb-8">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-800 mb-3 sm:mb-4 leading-tight">
+                  {title || 'Untitled Post'}
+                </h1>
                 {featuredImage && (
-                  <div style={styles.previewFeaturedImage}>
-                    <img src={featuredImage} alt="Featured" style={styles.previewImage} />
+                  <div className="mb-4 sm:mb-6 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg">
+                    <img src={featuredImage} alt="Featured" className="w-full h-48 sm:h-56 md:h-64 lg:h-80 object-cover" />
                   </div>
                 )}
-                {excerpt && <p style={styles.previewExcerpt}>{excerpt}</p>}
-                <div style={styles.previewMeta}>
-                  <span style={styles.previewCategory}>{category.toUpperCase()}</span>
-                  <span style={styles.previewDate}>{new Date().toLocaleDateString()}</span>
-                  <span style={styles.previewAuthor}>By {localStorage.getItem('username') || 'Anonymous'}</span>
+                {excerpt && (
+                  <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-4 font-medium italic border-l-4 border-orange-400 pl-3 sm:pl-4 bg-orange-50/50 p-3 sm:p-4 rounded-r-xl">
+                    {excerpt}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-500 mb-4">
+                  <span className="px-2 sm:px-3 py-1 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 rounded-full font-semibold text-xs sm:text-sm">
+                    {category.toUpperCase()}
+                  </span>
+                  <span>{new Date().toLocaleDateString()}</span>
+                  <span>By {username}</span>
                 </div>
                 {tagArray.length > 0 && (
-                  <div style={styles.previewTags}>
+                  <div className="flex flex-wrap gap-2">
                     {tagArray.map((tag, index) => (
-                      <span key={index} style={styles.previewTag}>#{tag}</span>
+                      <span key={index} className="px-2 sm:px-3 py-1 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 rounded-full text-xs sm:text-sm font-semibold">
+                        #{tag}
+                      </span>
                     ))}
                   </div>
                 )}
               </div>
+              
+              {/* Preview Content - Mobile Optimized */}
               <div 
-                style={styles.previewContent}
+                className="prose prose-sm sm:prose-base lg:prose-lg max-w-none mb-6 sm:mb-8 text-gray-700 leading-relaxed"
                 dangerouslySetInnerHTML={createMarkup()}
               />
               
-              <div style={styles.buttonContainer}>
+              {/* Preview Actions - Mobile Optimized */}
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <button 
                   onClick={togglePreview}
-                  style={{...styles.button, ...styles.secondaryButton}}
+                  className="flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3 bg-white border border-orange-300 text-gray-700 font-semibold rounded-xl hover:bg-orange-50 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
                 >
-                  <Edit size={18} /> Edit Content
+                  <Edit size={16} className="sm:w-5 sm:h-5" /> Edit Content
                 </button>
                 <button 
                   onClick={handleSubmit}
                   disabled={loading || !title || !content} 
-                  style={loading ? {...styles.button, ...styles.disabledButton} : styles.button}
+                  className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold transition-all duration-300 transform text-sm sm:text-base ${
+                    loading || !title || !content
+                      ? 'bg-gray-400 cursor-not-allowed opacity-50 text-white'
+                      : 'bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 hover:scale-105 shadow-lg hover:shadow-xl text-white'
+                  }`}
                 >
-                  {loading ? 'Publishing...' : <><Send size={18} /> Publish Blog Post</>}
+                  {loading ? 'Publishing...' : <><Send size={16} className="sm:w-5 sm:h-5" /> Publish Blog Post</>}
                 </button>
               </div>
             </div>
           )}
           
-          {/* Message display */}
-          {message && <div style={message.includes('Error') ? 
-            {...styles.message, ...styles.errorMessage} : 
-            {...styles.message, ...styles.successMessage}
-          }>
-            {message.includes('Error') ? <AlertTriangle size={20} /> : <Check size={20} />}
-            {message}
-          </div>}
+          {/* Message display - Mobile Optimized */}
+          {message && (
+            <div className={`mx-4 sm:mx-6 md:mx-8 mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl flex items-center gap-2 sm:gap-3 font-semibold text-sm sm:text-base ${
+              message.includes('Error') 
+                ? 'bg-red-50 border border-red-200 text-red-700' 
+                : 'bg-green-50 border border-green-200 text-green-700'
+            }`}>
+              {message.includes('Error') ? <AlertTriangle size={18} className="sm:w-5 sm:h-5" /> : <Check size={18} className="sm:w-5 sm:h-5" />}
+              {message}
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
-};
-// Inline styles
-const styles = {
-  pageContainer: {
-    fontFamily: "'Inter', sans-serif",
-    backgroundColor: '#f4f7f6',
-    margin: 0,
-    padding: 0,
-    width: '100%',
-    minHeight: '100vh',
-  },
-  navigationBar: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '15px 5%',
-    backgroundColor: 'white',
-    boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-    position: 'sticky',
-    top: 0,
-    zIndex: 100,
-  },
-  logo: {
-    display: 'flex',
-    alignItems: 'center',
-    fontWeight: 700,
-    fontSize: '1.5em',
-    color: '#2C3E50',
-    cursor: 'pointer',
-    transition: 'transform 0.2s ease',
-  },
-  navLinks: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '20px',
-  },
-  navLink: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    color: '#4A5568',
-    fontWeight: 500,
-    padding: '8px 12px',
-    borderRadius: '8px',
-    transition: 'all 0.2s ease',
-  },
-  profilePic: {
-    width: '30px',
-    height: '30px',
-    borderRadius: '50%',
-    objectFit: 'cover',
-  },
-  heroSection: {
-    backgroundImage: 'linear-gradient(135deg, #4A90E2, #3CB371), url(https://images.unsplash.com/photo-1504280390367-361c6d9f38f4)',
-    backgroundBlendMode: 'overlay',
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    animation: 'fadeIn 1s ease-out',
-    color: 'white',
-    padding: '80px 5%',
-    textAlign: 'center',
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  heroOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: 'rgba(0,0,0,0.2)',
-    zIndex: 1,
-  },
-  heroContent: {
-    position: 'relative',
-    zIndex: 2,
-    maxWidth: '900px',
-    margin: '0 auto',
-  },
-  heroTitle: {
-    fontSize: '3.5em',
-    fontWeight: 800,
-    marginBottom: '20px',
-    textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
-    fontFamily: "'Montserrat', sans-serif",
-  },
-  heroSubtitle: {
-    fontSize: '1.3em',
-    opacity: 0.9,
-    marginBottom: '40px',
-    lineHeight: 1.6,
-    maxWidth: '700px',
-    margin: '0 auto 40px auto',
-  },
-  heroStats: {
-    display: 'flex',
-    justifyContent: 'center',
-    gap: '40px',
-    marginTop: '30px',
-    flexWrap: 'wrap',
-  },
-  statItem: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '10px',
-  },
-  contentWrapper: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '40px 20px 60px',
-  },
-  publishContainer: {
-    backgroundColor: 'white',
-    borderRadius: '12px',
-    boxShadow: '0 10px 25px rgba(0,0,0,0.08)',
-    overflow: 'hidden',
-    transition: 'all 0.3s ease',
-  },
-  actionToolbar: {
-    display: 'flex',
-    justifyContent: 'flex-end',
-    padding: '15px 20px',
-    backgroundColor: '#f8fafc',
-    borderBottom: '1px solid #edf2f7',
-  },
-  actionButton: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '8px 16px',
-    backgroundColor: 'white',
-    border: '1px solid #e2e8f0',
-    borderRadius: '8px',
-    color: '#4A5568',
-    fontWeight: '600',
-    cursor: 'pointer',
-    fontSize: '0.9em',
-    marginLeft: '10px',
-    transition: 'all 0.2s ease',
-    boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-  },
-  activeButton: {
-    backgroundColor: '#4A90E2',
-    borderColor: '#4A90E2',
-    color: 'white',
-  },
-  form: {
-    padding: '30px',
-  },
-  formGroup: {
-    marginBottom: '25px',
-  },
-  label: {
-    display: 'block',
-    marginBottom: '8px',
-    fontWeight: '600',
-    color: '#2D3748',
-    fontSize: '0.95em',
-  },
-  input: {
-    width: '100%',
-    padding: '14px 16px',
-    fontSize: '1em',
-    borderRadius: '8px',
-    border: '1px solid #E2E8F0',
-    backgroundColor: '#F7FAFC',
-    color: '#2D3748',
-    transition: 'all 0.3s ease',
-    boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
-  },
-  textarea: {
-    width: '100%',
-    minHeight: '250px',
-    padding: '16px',
-    fontSize: '1em',
-    borderRadius: '8px',
-    border: '1px solid #E2E8F0',
-    backgroundColor: '#F7FAFC',
-    color: '#2D3748',
-    resize: 'vertical',
-    fontFamily: "'Inter', sans-serif",
-    lineHeight: '1.6',
-    boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
-  },
-  excerptTextarea: {
-    minHeight: '80px',
-  },
-  select: {
-    width: '100%',
-    padding: '14px 16px',
-    fontSize: '1em',
-    borderRadius: '8px',
-    border: '1px solid #E2E8F0',
-    backgroundColor: '#F7FAFC',
-    color: '#2D3748',
-    appearance: 'none',
-    backgroundImage: "url('data:image/svg+xml;charset=US-ASCII,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%232D3748\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg>')",
-    backgroundRepeat: 'no-repeat',
-    backgroundPosition: 'right 15px top 50%',
-    backgroundSize: '12px',
-    boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
-  },
-  editorToolbar: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '8px',
-    marginBottom: '12px',
-    padding: '12px',
-    backgroundColor: '#F8FAFC',
-    borderRadius: '8px',
-    border: '1px solid #E2E8F0',
-  },
-  editorButton: {
-    padding: '8px 12px',
-    backgroundColor: 'white',
-    border: '1px solid #E2E8F0',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    fontSize: '0.85em',
-    color: '#4A5568',
-    transition: 'all 0.2s ease',
-    boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
-  },
-  button: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '10px',
-    width: '100%',
-    padding: '16px',
-    fontSize: '1.05em',
-    borderRadius: '10px',
-    border: 'none',
-    backgroundColor: '#3CB371',
-    color: 'white',
-    cursor: 'pointer',
-    fontWeight: '600',
-    boxShadow: '0 4px 10px rgba(60, 179, 113, 0.3)',
-    transition: 'all 0.3s ease',
-  },
-  secondaryButton: {
-    backgroundColor: '#4A90E2',
-    boxShadow: '0 4px 10px rgba(74, 144, 226, 0.3)',
-    marginBottom: '15px',
-  },
-  disabledButton: {
-    backgroundColor: '#A0AEC0',
-    cursor: 'not-allowed',
-    boxShadow: 'none',
-    opacity: 0.7,
-  },
-  buttonContainer: {
-    marginTop: '30px',
-  },
-  optional: {
-    fontWeight: 'normal',
-    fontSize: '0.85em',
-    color: '#718096',
-    fontStyle: 'italic',
-  },
-  charCount: {
-    textAlign: 'right',
-    fontSize: '0.85em',
-    color: '#718096',
-    marginTop: '5px',
-  },
-  charCountWarning: {
-    color: '#ED8936',
-  },
-  charCountDanger: {
-    color: '#E53E3E',
-  },
-  tagInputContainer: {
-    display: 'flex',
-    alignItems: 'center',
-    border: '1px solid #E2E8F0',
-    borderRadius: '8px',
-    backgroundColor: '#F7FAFC',
-    padding: '0 12px',
-    boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
-    transition: 'all 0.3s ease',
-  },
-  tagIcon: {
-    color: '#4A5568',
-    marginRight: '8px',
-  },
-  tagInput: {
-    flex: 1,
-    padding: '14px 0',
-    border: 'none',
-    backgroundColor: 'transparent',
-    fontSize: '1em',
-    color: '#2D3748',
-    outline: 'none',
-  },
-  tagPreview: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '10px',
-    marginTop: '15px',
-    padding: '10px',
-    backgroundColor: '#F7FAFC',
-    borderRadius: '8px',
-    animation: 'fadeIn 0.3s ease',
-  },
-  tag: {
-    backgroundColor: '#EBF8FF',
-    color: '#4299E1',
-    padding: '6px 12px',
-    borderRadius: '20px',
-    fontSize: '0.9em',
-    fontWeight: '500',
-    boxShadow: '0 1px 2px rgba(66, 153, 225, 0.15)',
-    transition: 'all 0.2s ease',
-  },
-  message: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    margin: '25px 30px',
-    padding: '16px 20px',
-    borderRadius: '10px',
-    fontWeight: '500',
-    animation: 'fadeIn 0.5s ease-in-out',
-    boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
-  },
-  successMessage: {
-    backgroundColor: '#F0FFF4',
-    borderLeft: '4px solid #48BB78',
-    color: '#2F855A',
-  },
-  errorMessage: {
-    backgroundColor: '#FFF5F5',
-    borderLeft: '4px solid #F56565',
-    color: '#C53030',
-  },
-  imageUploadContainer: {
-    marginTop: '10px',
-  },
-  imageDropzone: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '40px 20px',
-    border: '2px dashed #CBD5E0',
-    borderRadius: '12px',
-    backgroundColor: '#F7FAFC',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-    backgroundImage: 'radial-gradient(circle, #f9f9f9 1px, transparent 1px)',
-    backgroundSize: '20px 20px',
-  },
-  dropzoneText: {
-    fontSize: '1em',
-    color: '#4A5568',
-    marginBottom: '5px',
-    fontWeight: '500',
-  },
-  dropzoneSubtext: {
-    fontSize: '0.85em',
-    color: '#718096',
-  },
-  fileInput: {
-    display: 'none',
-  },
-  imageUrlContainer: {
-    marginTop: '15px',
-  },
-  orText: {
-    textAlign: 'center',
-    color: '#718096',
-    margin: '15px 0',
-    position: 'relative',
-    fontWeight: '500',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '15px',
-  },
-  urlInputContainer: {
-    display: 'flex',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-    borderRadius: '8px',
-    overflow: 'hidden',
-  },
-  urlButton: {
-    padding: '14px 20px',
-    backgroundColor: '#4A90E2',
-    color: 'white',
-    border: 'none',
-    borderTopRightRadius: '8px',
-    borderBottomRightRadius: '8px',
-    cursor: 'pointer',
-    fontWeight: '600',
-    whiteSpace: 'nowrap',
-    transition: 'background-color 0.2s ease',
-  },
-  imagePreviewContainer: {
-    position: 'relative',
-    marginBottom: '20px',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
-  },
-  imagePreview: {
-    width: '100%',
-    objectFit: 'cover',
-    maxHeight: '400px',
-    display: 'block',
-    transition: 'transform 0.3s ease',
-  },
-  removeImageButton: {
-    position: 'absolute',
-    top: '15px',
-    right: '15px',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    color: 'white',
-    border: 'none',
-    borderRadius: '50%',
-    width: '36px',
-    height: '36px',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
-    boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
-  },
-  previewContainer: {
-    padding: '30px',
-  },
-  previewHeader: {
-    marginBottom: '30px',
-    animation: 'fadeIn 0.5s ease',
-  },
-  previewTitle: {
-    fontSize: '2.5em',
-    fontWeight: '800',
-    color: '#1A202C',
-    marginBottom: '25px',
-    fontFamily: "'Montserrat', sans-serif",
-    lineHeight: '1.2',
-  },
-  previewFeaturedImage: {
-    marginBottom: '30px',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    boxShadow: '0 5px 15px rgba(0, 0, 0, 0.1)',
-  },
-  previewImage: {
-    width: '100%',
-    maxHeight: '500px',
-    objectFit: 'cover',
-    display: 'block',
-    transition: 'transform 0.5s ease',
-  },
-  previewExcerpt: {
-    fontSize: '1.25em',
-    color: '#4A5568',
-    fontStyle: 'italic',
-    marginBottom: '25px',
-    borderLeft: '4px solid #4A90E2',
-    paddingLeft: '20px',
-    fontFamily: "'Merriweather', serif",
-    lineHeight: '1.7',
-    background: 'linear-gradient(to right, rgba(74, 144, 226, 0.1), transparent)',
-    padding: '15px 20px',
-    borderRadius: '0 8px 8px 0',
-  },
-  previewMeta: {
-    display: 'flex',
-    gap: '20px',
-    marginBottom: '25px',
-    fontSize: '0.95em',
-    color: '#718096',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-  },
-  previewCategory: {
-    color: '#4A90E2',
-    fontWeight: '700',
-    backgroundColor: 'rgba(74, 144, 226, 0.1)',
-    padding: '5px 12px',
-    borderRadius: '20px',
-  },
-  previewDate: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '5px',
-  },
-  previewAuthor: {
-    fontWeight: '600',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-  },
-  previewTags: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '10px',
-    marginBottom: '35px',
-  },
-  previewTag: {
-    backgroundColor: '#EBF8FF',
-    color: '#4299E1',
-    padding: '6px 12px',
-    borderRadius: '20px',
-    fontSize: '0.9em',
-    fontWeight: '500',
-    transition: 'all 0.2s ease',
-  },
-  previewContent: {
-    lineHeight: '1.9',
-    color: '#2D3748',
-    fontFamily: "'Merriweather', serif",
-    fontSize: '1.1em',
-    '& h1, & h2, & h3': {
-      fontFamily: "'Montserrat', sans-serif",
-      color: '#1A202C',
-      marginTop: '1.6em',
-      marginBottom: '0.6em',
-      fontWeight: '700',
-    },
-    '& h1': {
-      fontSize: '2.2em',
-      borderBottom: '1px solid #EDF2F7',
-      paddingBottom: '0.3em',
-    },
-    '& h2': {
-      fontSize: '1.6em',
-    },
-    '& h3': {
-      fontSize: '1.35em',
-    },
-    '& p': {
-      marginBottom: '1.6em',
-    },
-    '& img': {
-      maxWidth: '100%',
-      borderRadius: '10px',
-      marginTop: '1.5em',
-      marginBottom: '1.5em',
-      boxShadow: '0 3px 10px rgba(0,0,0,0.1)',
-    },
-    '& blockquote': {
-      borderLeft: '4px solid #4A90E2',
-      paddingLeft: '1.2em',
-      fontStyle: 'italic',
-      color: '#4A5568',
-      margin: '1.5em 0',
-      backgroundColor: 'rgba(74, 144, 226, 0.05)',
-      padding: '1em',
-      borderRadius: '0 8px 8px 0',
-    },
-    '& code': {
-      fontFamily: "'Source Code Pro', monospace",
-      backgroundColor: '#EDF2F7',
-      padding: '0.2em 0.4em',
-      borderRadius: '3px',
-      fontSize: '0.9em',
-    },
-    '& pre': {
-      backgroundColor: '#2D3748',
-      color: '#E2E8F0',
-      padding: '1.2em',
-      borderRadius: '8px',
-      overflow: 'auto',
-      marginBottom: '1.5em',
-      boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1)',
-    },
-    '& a': {
-      color: '#4A90E2',
-      textDecoration: 'underline',
-      transition: 'color 0.2s ease',
-    },
-    '& ul, & ol': {
-      marginBottom: '1.5em',
-      paddingLeft: '1.5em',
-    },
-    '& li': {
-      marginBottom: '0.5em',
-    },
-    animation: 'fadeIn 0.5s ease',
-  },
-  publishOptions: {
-    marginBottom: '25px',
-  },
-  checkboxLabel: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    cursor: 'pointer',
-    fontWeight: '500',
-    color: '#4A5568',
-    backgroundColor: '#F7FAFC',
-    padding: '12px 16px',
-    borderRadius: '8px',
-    border: '1px solid #E2E8F0',
-    transition: 'all 0.2s ease',
-  },
-  checkbox: {
-    width: '18px',
-    height: '18px',
-    cursor: 'pointer',
-    accentColor: '#3CB371',
-  },
-  '@keyframes fadeIn': {
-    from: { opacity: 0 },
-    to: { opacity: 1 }
-  },
-  '@media (hover: hover)': {
-    actionButton: {
-      '&:hover': {
-        backgroundColor: '#F7FAFC',
-        transform: 'translateY(-1px)',
-        boxShadow: '0 3px 5px rgba(0,0,0,0.08)',
-      }
-    },
-    activeButton: {
-      '&:hover': {
-        backgroundColor: '#3A80D2',
-      }
-    },
-    input: {
-      '&:hover': {
-        borderColor: '#CBD5E0',
-      },
-      '&:focus': {
-        borderColor: '#4A90E2',
-        boxShadow: '0 0 0 3px rgba(74, 144, 226, 0.15)',
-        outline: 'none',
-      }
-    },
-    textarea: {
-      '&:hover': {
-        borderColor: '#CBD5E0',
-      },
-      '&:focus': {
-        borderColor: '#4A90E2',
-        boxShadow: '0 0 0 3px rgba(74, 144, 226, 0.15)',
-        outline: 'none',
-      }
-    },
-    select: {
-      '&:hover': {
-        borderColor: '#CBD5E0',
-      },
-      '&:focus': {
-        borderColor: '#4A90E2',
-        boxShadow: '0 0 0 3px rgba(74, 144, 226, 0.15)',
-        outline: 'none',
-      }
-    },
-    editorButton: {
-      '&:hover': {
-        backgroundColor: '#EDF2F7',
-        transform: 'translateY(-1px)',
-      }
-    },
-    button: {
-      '&:hover': {
-        transform: 'translateY(-2px)',
-        boxShadow: '0 6px 12px rgba(60, 179, 113, 0.3)',
-        backgroundColor: '#34A065',
-      }
-    },
-    secondaryButton: {
-      '&:hover': {
-        backgroundColor: '#3A80D2',
-        boxShadow: '0 6px 12px rgba(74, 144, 226, 0.3)',
-      }
-    },
-    logo: {
-      '&:hover': {
-        transform: 'scale(1.05)',
-      }
-    },
-    navLink: {
-      '&:hover': {
-        backgroundColor: '#F7FAFC',
-        color: '#4A90E2',
-      }
-    },
-    imageDropzone: {
-      '&:hover': {
-        borderColor: '#4A90E2',
-        backgroundColor: '#F0F7FF',
-      }
-    },
-    removeImageButton: {
-      '&:hover': {
-        backgroundColor: 'rgba(229, 62, 62, 0.8)',
-        transform: 'scale(1.1)',
-      }
-    },
-    previewImage: {
-      '&:hover': {
-        transform: 'scale(1.02)',
-      }
-    },
-    urlButton: {
-      '&:hover': {
-        backgroundColor: '#3A80D2',
-      }
-    },
-    checkboxLabel: {
-      '&:hover': {
-        backgroundColor: '#EDF2F7',
-        borderColor: '#CBD5E0',
-      }
-    },
-    previewTag: {
-      '&:hover': {
-        backgroundColor: '#BEE3F8',
-        transform: 'translateY(-1px)',
-      }
-    },
-    tag: {
-      '&:hover': {
-        backgroundColor: '#BEE3F8',
-        transform: 'translateY(-1px)',
-      }
-    },
-  },
-  '@media (max-width: 768px)': {
-    heroTitle: {
-      fontSize: '2.5em',
-    },
-    heroSubtitle: {
-      fontSize: '1.1em',
-    },
-    heroStats: {
-      gap: '20px',
-    },
-    contentWrapper: {
-      padding: '20px 15px',
-    },
-    form: {
-      padding: '20px',
-    },
-    previewContainer: {
-      padding: '20px',
-    },
-    actionToolbar: {
-      flexWrap: 'wrap',
-      gap: '10px',
-    },
-    editorToolbar: {
-      overflowX: 'auto',
-      flexWrap: 'nowrap',
-      paddingBottom: '10px',
-    },
-    editorButton: {
-      flex: 'none',
-    },
-    previewTitle: {
-      fontSize: '2em',
-    },
-    previewMeta: {
-      flexDirection: 'column',
-      alignItems: 'flex-start',
-      gap: '10px',
-    },
-    navLinks: {
-      gap: '10px',
-    },
-    formGrid: {
-      gridTemplateColumns: '1fr',
-      gap: '20px',
-    },
-  },
-  '@media (max-width: 480px)': {
-    heroTitle: {
-      fontSize: '2em',
-    },
-    heroSubtitle: {
-      fontSize: '1em',
-    },
-    heroStats: {
-      flexDirection: 'column',
-      gap: '15px',
-    },
-    navLink: {
-      '& span': {
-        display: 'none',
-      },
-      padding: '8px',
-    },
-    actionButton: {
-      padding: '8px 12px',
-      fontSize: '0.8em',
-    },
-    previewTitle: {
-      fontSize: '1.7em',
-    },
-  },
-  sectionTitle: {
-    fontSize: '1.2em',
-    fontWeight: '700',
-    color: '#2D3748',
-    marginBottom: '20px',
-    paddingBottom: '10px',
-    borderBottom: '1px solid #EDF2F7',
-  },
-  formGrid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '25px',
-  },
 };
 
 export default BlogPostPage; 

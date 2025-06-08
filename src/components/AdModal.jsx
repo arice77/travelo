@@ -1,388 +1,316 @@
 import React from 'react';
-import { X, Upload, DollarSign } from 'lucide-react';
+import { X, DollarSign, Target, Clock, Award, Image, Upload, Check, AlertTriangle } from 'lucide-react';
+import worldMapPinLogo from '../assets/worldmappin_claim_logo.png';
+import worldMapPinIcon from '../assets/worldmappin_globepin_trans.png';
 
-const AdModal = ({ onClose, adPlans, selectedPlan, onPlanSelect, adFormData, onInputChange, onImageUpload, imagePreview, imageError, onSubmit, images, removeImage }) => {
+const AdModal = ({ 
+  onClose, 
+  adPlans, 
+  selectedPlan, 
+  onPlanSelect, 
+  adFormData, 
+  onInputChange, 
+  onImageUpload, 
+  imagePreview, 
+  imageError, 
+  onSubmit,
+  images,
+  removeImage 
+}) => {
+  
+  const categories = [
+    'Travel', 'Food', 'Adventure', 'Culture', 'Photography', 
+    'Accommodation', 'Transportation', 'Tours', 'Technology', 'Other'
+  ];
+
   return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      zIndex: 1000,
-      padding: '16px'
-    }}>
-      <div style={{
-        backgroundColor: 'white',
-        borderRadius: '8px',
-        maxWidth: '900px',
-        width: '100%',
-        maxHeight: '85vh',
-        overflowY: 'auto',
-        padding: '24px',
-        position: 'relative'
-      }}>
-        <button
-          onClick={onClose}
-          style={{
-            position: 'absolute',
-            top: '15px',
-            right: '15px',
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            padding: '5px'
-          }}
-        >
-          <X size={24} color="#666" />
-        </button>
-
-        <h2 style={{
-          fontSize: '1.5em',
-          fontWeight: '600',
-          marginBottom: '20px',
-          color: '#2C3E50'
-        }}>
-          Advertise with Us
-        </h2>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-          gap: '24px',
-          marginBottom: '32px'
-        }}>
-          {adPlans.map((plan) => (
-            <div
-              key={plan.name}
-              onClick={() => onPlanSelect(plan)}
-              style={{
-                border: selectedPlan?.name === plan.name ? '2px solid #3B82F6' : '1px solid #e5e7eb',
-                borderRadius: '8px',
-                padding: '24px',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                backgroundColor: selectedPlan?.name === plan.name ? '#F0F7FF' : 'white'
-              }}
-            >
-              <div style={{
-                width: '48px',
-                height: '48px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                marginBottom: '16px',
-                background: plan.color
-              }}>
-                <DollarSign size={24} />
-              </div>
-              <h3 style={{
-                fontSize: '1.25rem',
-                fontWeight: 'bold',
-                marginBottom: '8px'
-              }}>
-                {plan.name}
-              </h3>
-              <p style={{
-                fontSize: '1.5rem',
-                fontWeight: 'bold',
-                marginBottom: '16px'
-              }}>
-                {plan.price} HIVE
-              </p>
-              <ul style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: 0
-              }}>
-                {plan.features.map((feature, index) => (
-                  <li
-                    key={index}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      fontSize: '0.875rem',
-                      color: '#4B5563',
-                      marginBottom: '8px'
-                    }}
-                  >
-                    <span style={{ marginRight: '8px', color: '#10B981' }}>✓</span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-orange-200/50 w-full max-w-4xl max-h-[90vh] overflow-hidden relative">
+        {/* Background Elements */}
+        <div className="absolute inset-0 bg-gradient-to-br from-orange-50/50 via-amber-50/30 to-rose-50/40"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-orange-100/30 to-amber-100/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-br from-amber-100/20 to-rose-100/15 rounded-full blur-2xl"></div>
+        
+        {/* Header */}
+        <div className="relative z-10 flex items-center justify-between p-6 border-b border-orange-200/50">
+          <div className="flex items-center gap-4">
+            <div className="bg-white/80 backdrop-blur-sm p-3 rounded-2xl shadow-lg border border-white/40">
+              <img 
+                src={worldMapPinIcon} 
+                alt="WorldMapPin Icon" 
+                className="h-6 w-6 drop-shadow-sm"
+              />
             </div>
-          ))}
+            <div>
+              <h2 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
+                Create Advertisement
+              </h2>
+              <p className="text-gray-600">Promote your business to travel enthusiasts</p>
+            </div>
+          </div>
+          <button 
+            onClick={onClose}
+            className="p-2 rounded-full bg-transparent hover:bg-orange-50 text-gray-500 hover:text-orange-600 transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-0"
+          >
+            <X size={24} />
+          </button>
         </div>
 
-        {selectedPlan && (
-          <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                  Company Name
-                </label>
-                <input
-                  type="text"
-                  name="companyName"
-                  value={adFormData.companyName}
-                  onChange={onInputChange}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 15px',
-                    borderRadius: '4px',
-                    border: '1px solid #ddd'
-                  }}
-                />
-              </div>
-
-              <div>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                  Website URL
-                </label>
-                <input
-                  type="url"
-                  name="websiteUrl"
-                  value={adFormData.websiteUrl}
-                  onChange={onInputChange}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 15px',
-                    borderRadius: '4px',
-                    border: '1px solid #ddd'
-                  }}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                Description
-              </label>
-              <textarea
-                name="description"
-                value={adFormData.description}
-                onChange={onInputChange}
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px 15px',
-                  borderRadius: '4px',
-                  border: '1px solid #ddd',
-                  minHeight: '100px',
-                  resize: 'vertical'
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                Target Audience
-              </label>
-              <input
-                type="text"
-                name="targetAudience"
-                value={adFormData.targetAudience}
-                onChange={onInputChange}
-                placeholder="e.g., Travel enthusiasts, Adventure seekers"
-                style={{
-                  width: '100%',
-                  padding: '12px 15px',
-                  borderRadius: '4px',
-                  border: '1px solid #ddd'
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                Upload Image
-              </label>
-              {selectedPlan.name === 'Basic' ? (
-                <div style={{
-                  border: '2px dashed #ddd',
-                  borderRadius: '8px',
-                  padding: '20px',
-                  textAlign: 'center',
-                  backgroundColor: '#f8fafc',
-                  color: '#64748b'
-                }}>
-                  <p>Image upload is not available in Basic plan.</p>
-                  <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>Upgrade to Premium or Enterprise for image support.</p>
-                </div>
-              ) : (
-                <>
-                  <div
-                    onClick={() => document.getElementById('adImage').click()}
-                    style={{
-                      border: '2px dashed #ddd',
-                      borderRadius: '8px',
-                      padding: '20px',
-                      textAlign: 'center',
-                      backgroundColor: '#f8fafc',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <Upload size={24} style={{ marginBottom: '8px', color: '#64748b' }} />
-                    <p style={{ color: '#64748b', marginBottom: '4px' }}>Click to upload image</p>
-                    <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>PNG, JPG up to 5MB</p>
+        {/* Content */}
+        <div className="relative z-10 p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
+          {/* Step 1: Plan Selection */}
+          <div className="mb-8">
+            <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+              <Award className="text-orange-500" size={20} />
+              Choose Your Plan
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {adPlans.map((plan, index) => (
+                <div 
+                  key={index}
+                  onClick={() => onPlanSelect(plan)}
+                  className={`p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
+                    selectedPlan?.name === plan.name 
+                      ? 'border-orange-400 bg-gradient-to-br from-orange-50 to-amber-50 shadow-lg' 
+                      : 'border-gray-200 bg-white/60 hover:border-orange-300'
+                  }`}
+                >
+                  <div className="text-center">
+                    <div className={`w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center ${
+                      plan.name === 'Basic' ? 'bg-blue-500' :
+                      plan.name === 'Premium' ? 'bg-purple-500' : 'bg-green-500'
+                    }`}>
+                      <DollarSign className="text-white" size={24} />
+                    </div>
+                    <h4 className="text-xl font-bold text-gray-800 mb-2">{plan.name}</h4>
+                    <div className="text-3xl font-black text-orange-600 mb-4">${plan.price}</div>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      {plan.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center gap-2">
+                          <Check size={16} className="text-green-500 flex-shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Step 2: Ad Details Form */}
+          {selectedPlan && (
+            <form onSubmit={onSubmit} className="space-y-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <Target className="text-orange-500" size={20} />
+                Ad Details - {selectedPlan.name} Plan
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Company Name *</label>
                   <input
-                    type="file"
-                    id="adImage"
-                    accept="image/*"
-                    onChange={onImageUpload}
-                    style={{ display: 'none' }}
-                    multiple={selectedPlan.name === 'Enterprise'}
+                    type="text"
+                    name="companyName"
+                    value={adFormData.companyName}
+                    onChange={onInputChange}
+                    required
+                    placeholder="Your company name"
+                    className="w-full px-4 py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300"
                   />
-                  {imageError && (
-                    <p style={{ color: '#ef4444', fontSize: '0.875rem', marginTop: '4px' }}>
-                      {imageError}
-                    </p>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Website URL *</label>
+                  <input
+                    type="url"
+                    name="websiteUrl"
+                    value={adFormData.websiteUrl}
+                    onChange={onInputChange}
+                    required
+                    placeholder="https://yourwebsite.com"
+                    className="w-full px-4 py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Description *</label>
+                <textarea
+                  name="description"
+                  value={adFormData.description}
+                  onChange={onInputChange}
+                  required
+                  placeholder="Describe your business or offer"
+                  rows={3}
+                  className="w-full px-4 py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300 resize-none"
+                />
+              </div>
+
+              {selectedPlan.name !== 'Basic' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {selectedPlan.features.includes('Target audience selection') && (
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Target Audience</label>
+                      <input
+                        type="text"
+                        name="targetAudience"
+                        value={adFormData.targetAudience}
+                        onChange={onInputChange}
+                        placeholder="e.g., Adventure travelers, Food enthusiasts"
+                        className="w-full px-4 py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300"
+                      />
+                    </div>
                   )}
-                  {(selectedPlan.name === 'Enterprise' ? images : imagePreview) && (
-                    <div style={{
-                      display: 'flex',
-                      gap: '10px',
-                      flexWrap: 'wrap',
-                      marginTop: '10px'
-                    }}>
-                      {selectedPlan.name === 'Enterprise' ? (
-                        images.map((image, index) => (
-                          <div key={index} style={{ position: 'relative', width: '100px', height: '100px' }}>
-                            <img
-                              src={image}
-                              alt={`Preview ${index + 1}`}
-                              style={{
-                                width: '100px',
-                                height: '100px',
-                                objectFit: 'cover',
-                                borderRadius: '4px'
-                              }}
-                            />
-                            <button
-                              type="button"
-                              onClick={() => removeImage(index)}
-                              style={{
-                                position: 'absolute',
-                                top: '-8px',
-                                right: '-8px',
-                                backgroundColor: 'white',
-                                border: '1px solid #ddd',
-                                borderRadius: '50%',
-                                width: '20px',
-                                height: '20px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                color: '#ef4444'
-                              }}
-                            >
-                              ×
-                            </button>
-                          </div>
-                        ))
-                      ) : (
-                        imagePreview && (
-                          <div style={{ position: 'relative', width: '100px', height: '100px' }}>
-                            <img
-                              src={imagePreview}
-                              alt="Preview"
-                              style={{
-                                width: '100px',
-                                height: '100px',
-                                objectFit: 'cover',
-                                borderRadius: '4px'
-                              }}
-                            />
-                            <button
-                              type="button"
-                              onClick={() => removeImage(0)}
-                              style={{
-                                position: 'absolute',
-                                top: '-8px',
-                                right: '-8px',
-                                backgroundColor: 'white',
-                                border: '1px solid #ddd',
-                                borderRadius: '50%',
-                                width: '20px',
-                                height: '20px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                color: '#ef4444'
-                              }}
-                            >
-                              ×
-                            </button>
-                          </div>
-                        )
+
+                  {selectedPlan.features.includes('Category selection') && (
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                      <select
+                        name="category"
+                        value={adFormData.category}
+                        onChange={onInputChange}
+                        className="w-full px-4 py-3 rounded-xl border border-orange-200/50 bg-orange-50/30 text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all duration-300"
+                      >
+                        <option value="">Select category</option>
+                        {categories.map(cat => (
+                          <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Image Upload Section */}
+              {selectedPlan.name !== 'Basic' && (
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                    <Image size={16} />
+                    {selectedPlan.name === 'Enterprise' ? 'Images (Multiple allowed)' : 'Image'}
+                  </label>
+                  
+                  {!imagePreview && images.length === 0 && (
+                    <div className="border-2 border-dashed border-orange-300 rounded-2xl p-8 text-center cursor-pointer hover:border-orange-400 hover:bg-orange-50/50 transition-all duration-300">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={onImageUpload}
+                        multiple={selectedPlan.name === 'Enterprise'}
+                        className="hidden"
+                        id="image-upload"
+                      />
+                      <label htmlFor="image-upload" className="cursor-pointer">
+                        <Upload size={32} className="mx-auto mb-4 text-orange-500" />
+                        <p className="text-lg font-semibold text-gray-700 mb-2">Upload Image</p>
+                        <p className="text-sm text-gray-500">PNG, JPG, GIF up to 5MB</p>
+                      </label>
+                    </div>
+                  )}
+
+                  {/* Image Preview */}
+                  {imagePreview && (
+                    <div className="relative rounded-2xl overflow-hidden shadow-lg">
+                      <img src={imagePreview} alt="Preview" className="w-full h-64 object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => removeImage(0)}
+                        className="absolute top-4 right-4 bg-red-500/80 hover:bg-red-600 text-white p-2 rounded-full transition-all duration-300 transform hover:scale-110"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Multiple Images for Enterprise */}
+                  {images.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {images.map((img, index) => (
+                        <div key={index} className="relative rounded-xl overflow-hidden shadow-lg">
+                          <img src={img} alt={`Preview ${index + 1}`} className="w-full h-32 object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => removeImage(index)}
+                            className="absolute top-2 right-2 bg-red-500/80 hover:bg-red-600 text-white p-1 rounded-full transition-all duration-300 transform hover:scale-110"
+                          >
+                            <X size={12} />
+                          </button>
+                        </div>
+                      ))}
+                      {selectedPlan.name === 'Enterprise' && images.length < 5 && (
+                        <div className="border-2 border-dashed border-orange-300 rounded-xl p-4 text-center cursor-pointer hover:border-orange-400 hover:bg-orange-50/50 transition-all duration-300">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={onImageUpload}
+                            className="hidden"
+                            id="additional-image-upload"
+                          />
+                          <label htmlFor="additional-image-upload" className="cursor-pointer">
+                            <Upload size={24} className="mx-auto mb-2 text-orange-500" />
+                            <p className="text-sm text-gray-600">Add More</p>
+                          </label>
+                        </div>
                       )}
                     </div>
                   )}
-                </>
+
+                  {imageError && (
+                    <div className="flex items-center gap-2 text-red-600 text-sm mt-2">
+                      <AlertTriangle size={16} />
+                      {imageError}
+                    </div>
+                  )}
+                </div>
               )}
-            </div>
 
-            <button
-              type="submit"
-              style={{
-                backgroundColor: '#3CB371',
-                color: 'white',
-                border: 'none',
-                padding: '12px 20px',
-                borderRadius: '4px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                width: '100%',
-                fontSize: '1em',
-                marginBottom: '10px'
-              }}
-            >
-              Place Advertisement
-            </button>
+              {/* Duration and Budget */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                    <Clock size={16} />
+                    Duration
+                  </label>
+                  <input
+                    type="text"
+                    value={`${adFormData.duration} hours`}
+                    readOnly
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600"
+                  />
+                </div>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                const expiryTime = parseInt(adFormData.duration) * 60 * 60 * 1000;
-                const newAd = {
-                  ...adFormData,
-                  plan: selectedPlan.name,
-                  expiresAt: new Date(Date.now() + expiryTime)
-                };
-                
-                localStorage.setItem('currentAd', JSON.stringify(newAd));
-                onClose();
-                alert('Test ad has been placed successfully!');
-              }}
-              style={{
-                backgroundColor: '#64748b',
-                color: 'white',
-                border: 'none',
-                padding: '12px 20px',
-                borderRadius: '4px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                width: '100%',
-                fontSize: '1em'
-              }}
-            >
-              Test Ad Placement (No Payment)
-            </button>
-          </form>
-        )}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Budget (HIVE)</label>
+                  <input
+                    type="number"
+                    name="adBudget"
+                    value={adFormData.adBudget}
+                    readOnly
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600"
+                  />
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <div className="flex gap-4 pt-6 pb-4">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-all duration-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 px-6 py-4 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                >
+                  <DollarSign size={20} />
+                  Pay ${selectedPlan.price} & Publish Ad
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );
