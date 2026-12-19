@@ -589,7 +589,14 @@ const HomePage = () => {
                     {post.title}
                   </h3>
                   <p className="text-sm sm:text-base text-stone-600 mb-3 sm:mb-4 line-clamp-3 h-16 sm:h-20">
-                    {post.body.replace(/!\[.*?\]\(.*?\)/g, '').substring(0, 150)}...
+                    {post.body
+                      .replace(/!\[.*?\]\(.*?\)/g, '')   // markdown images
+                      .replace(/<[^>]*>/g, ' ')              // HTML tags
+                      .replace(/https?:\/\/\S+/g, '')     // bare links (embeds)
+                      .replace(/[#*_>`]+/g, ' ')            // markdown symbols
+                      .replace(/\s+/g, ' ')
+                      .trim()
+                      .substring(0, 150)}...
                   </p>
                 </div>
                 <div className="flex justify-between items-center border-t border-stone-200/80 px-4 sm:px-6 py-3 sm:py-4 bg-stone-50/50">
