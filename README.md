@@ -1,84 +1,59 @@
-# Travelo - Decentralized Travel Blogging Platform
+# Travelo → WorldMapPin
 
-A modern, decentralized travel blogging platform built on the Hive blockchain. Share your travel experiences, monetize your content, and engage with a global community of travelers.
+**A travel blogging platform where writers own their work and get paid by readers: tips, guide sales and ads, settled on the Hive blockchain.**
 
-## Features
+I founded Travelo in March 2025, raised ₹1L+ in early funding and built it end to end. **[WorldMapPin](https://worldmappin.com), the map nearly every Hive travel blogger pins their posts to, acquired it in August 2025.** This repo is the app, rebranded to WorldMapPin after the acquisition. I've built for the WorldMapPin team ever since.
 
-### For Readers
-- **Discover Travel Stories**: Browse through curated travel experiences from around the world.
-- **Interactive UI**: Modern, responsive interface with infinite scroll and optimized image loading.
-- **Search Functionality**: Find specific destinations or topics easily.
-- **Tip Authors**: Show appreciation by sending HIVE or HBD directly to content creators.
-- **Travel Guides**: Access premium travel guides from experienced travelers.
+[**Live app →**](https://travelo-henna.vercel.app) · signing in needs the [Hive Keychain](https://hive-keychain.com) extension
 
-### For Writers
-- **Easy Publishing**: User-friendly interface for creating and publishing travel content.
-- **Monetization**: Earn through tips, guide sales, and Hive blockchain rewards.
-- **Image Support**: Upload and manage multiple images in your posts.
-- **Draft System**: Save your work in progress.
+![Explore destinations: Leaflet map with a city panel for Tokyo](docs/screenshots/city-panel.jpg)
 
-### For Advertisers
-- **Flexible Ad Plans**:
-  - Basic Plan (10 HIVE): 24-hour text ads with basic analytics.
-  - Premium Plan (25 HIVE): 72-hour ads with image support and advanced analytics.
-  - Enterprise Plan (50 HIVE): 7-day premium placement with multiple images and full features.
+## Why I built it
 
-## Technical Requirements
+Travel writers do some of the hardest content work on the internet: real trips, real photos, real advice. The platforms keep the money. On Hive a post belongs to the writer's own account, and readers can pay writers directly with no one taking a cut. Travelo turns that into a product travellers would actually use: a clean feed, destinations on a map, and one-click ways to pay the people who helped you plan a trip.
 
-- Node.js (v14 or higher)
-- React 18+
-- Hive Keychain browser extension
-- Modern web browser with JavaScript enabled
+## What it does
 
+| For readers | For writers | For the business |
+|---|---|---|
+| A feed of travel stories pulled live from Hive, with search and fast image loading | Write and publish posts with images to your own Hive account | **Self-serve ads:** Basic 10 HIVE / 24 h, Premium 25 HIVE / 72 h, Enterprise 50 HIVE / 7 days, paid on-chain with no invoicing |
+| **Destinations:** a Leaflet map of 12 cities, each with details, posts, check-ins and photos | Earn three ways: Hive post rewards, reader tips, paid guides | **Guide marketplace** with prices in HIVE *(the catalogue here is sample data)* |
+| **Tip a writer** in HIVE or HBD in one click, signed in Hive Keychain | | |
 
-## Usage
+<table>
+<tr>
+<td><img src="docs/screenshots/home.jpg" alt="Home: search and navigation"></td>
+<td><img src="docs/screenshots/destinations-map.jpg" alt="Destinations map with 12 cities"></td>
+</tr>
+</table>
 
-### User Authentication
-- Install the Hive Keychain browser extension.
-- Log in using your Hive account credentials.
-- Your session will be maintained until you explicitly log out.
+## How it works
 
-### Creating Content
-1. Click the "Publish" button in the navigation bar.
-2. Fill in your post details (title, content, images).
-3. Add relevant tags for better discoverability.
-4. Preview your post before publishing.
-5. Submit to the Hive blockchain.
+```
+React (Vite) ──► api.hive.blog  condenser_api: posts by tag, profiles, discussions
+      │
+      └──► Hive Keychain extension ── signs posts, tips, ad and guide payments
+                                       (keys never touch the app)
+```
 
-### Advertising
-1. Click "Advertise" in the navigation.
-2. Choose your preferred plan.
-3. Fill in ad details (company name, description, target audience).
-4. Upload images (Premium and Enterprise plans only).
-5. Complete payment through Hive Keychain.
+- **No backend and no database.** Hive is both the database and the payment rail, so the app is a static site on Vercel. It costs almost nothing to run, and every payment traces to an on-chain transaction.
+- **No custody.** Every write or payment goes through `hive_keychain.requestTransfer` or a broadcast the user signs. The app never holds keys or funds, so there's no wallet to secure.
+- **Built for travellers, not crypto people.** Sign-in is one Keychain click and prices are in plain amounts. The chain stays in the background.
 
-## Security Features
+## Tech
 
-- Secure authentication through Hive Keychain.
-- Client-side image optimization and validation.
-- Protected ad placement system.
-- Secure payment processing through Hive blockchain.
+React 18 · Vite · Tailwind CSS · React Router · `@hiveio/hive-js` · Hive Keychain · React Leaflet / OpenStreetMap · Vercel
 
-## Contributing
+## Run it locally
 
-1. Fork the repository.
-2. Create your feature branch: `git checkout -b feature/AmazingFeature`.
-3. Commit your changes: `git commit -m 'Add some AmazingFeature'`.
-4. Push to the branch: `git push origin feature/AmazingFeature`.
-5. Open a Pull Request.
+```sh
+git clone https://github.com/arice77/travelo && cd travelo
+npm install
+npm run dev
+```
 
-## License
+No environment variables needed: it reads from the public Hive API. Install Hive Keychain to sign in, publish and tip.
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+---
 
-## Contact
-
-Project Maintainer - [@abinsaji4](https://hive.blog/@your-username)
-
-## Acknowledgments
-
-- Built on the Hive blockchain.
-- Uses Hive Keychain for secure transactions.
-- React.js for the frontend framework.
-- Lucide React for icons.
-
+Built by [Abin Saji](https://github.com/arice77) · [@abinsaji4 on Hive](https://peakd.com/@abinsaji4)
